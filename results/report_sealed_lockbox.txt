@@ -1,0 +1,49 @@
+
+=== UCFB v1 TRACK A (H=1) — split=sealed_lockbox (128 base units, 7 equal-weight pillars) ===
+               method  n_units  rel_WIS_7pillar  skill_H1  rel_WIS_unit_eq  cov95  cov90  cov50  faults  med_wall_s
+1            CSP_Plus      128           0.6667    0.3333           0.6989 0.9704 0.9476 0.5558       0      0.7287
+2           CSP_Ultra      128           0.6871    0.3129           0.7046 0.9598 0.9200 0.5335       1      9.4070
+3                 CSP      128           0.7223    0.2777           0.7646 0.9483 0.9106 0.5711       0      0.3086
+4          BCACI_clip      128           0.8015    0.1985           0.8208 0.9418 0.8903 0.4978       0      0.4456
+5                 RCI      128           0.8250    0.1750           0.8501 0.9345 0.8797 0.4880       0      0.2079
+6         EnbPI_Ridge      128           0.8318    0.1682           0.8603 0.9400 0.8892 0.4914       0      0.2480
+7         AgACI_EnbPI      128           0.8486    0.1514           0.8704 0.9357 0.8873 0.4863       0      4.6511
+8               DtACI      128           0.8601    0.1399           0.8737 0.9244 0.8691 0.4939       0      0.9521
+9     RollingOriginCP      128           0.8680    0.1320           0.8834 0.9027 0.8456 0.4919       0      0.7528
+10    Laplace_skaters      128           0.9197    0.0803           0.9231 0.9499 0.9134 0.5567       0      8.5781
+11  WeightedConformal      128           0.9673    0.0327           0.9642 0.9157 0.8678 0.4986       0      0.0609
+12     SplitConformal      128           1.0000    0.0000           1.0000 0.9217 0.8634 0.4730       0      0.0628
+13         CSP_Legacy      128           1.1886   -0.1886           1.3069 0.9448 0.9045 0.5380       0      0.0209
+
+--- Track A rel WIS by Pillar ---
+pillar             P1_Energy_Grid_Weather  P2_Mobility_Traffic  P3_Macro_Economics_Classic  P4_Retail_Supply_Health  P5_Cloud_IoT_Web  P6_HighFreq_BOOM  P7_MultiAsset_Finance
+method                                                                                                                                                                        
+CSP_Plus                            0.884                0.924                       0.371                    0.739             0.492             0.550                  0.966
+CSP_Ultra                           0.820                0.924                       0.357                    1.146             0.469             0.557                  0.892
+CSP                                 0.914                1.018                       0.383                    0.821             0.513             0.651                  1.048
+BCACI_clip                          0.954                0.943                       0.668                    0.805             0.669             0.704                  0.931
+RCI                                 0.938                0.926                       0.710                    0.830             0.698             0.797                  0.913
+EnbPI_Ridge                         0.938                0.926                       0.717                    0.821             0.706             0.829                  0.920
+AgACI_EnbPI                         0.935                0.925                       0.872                    0.822             0.681             0.816                  0.920
+DtACI                               0.948                0.950                       0.733                    0.854             0.812             0.823                  0.923
+RollingOriginCP                     0.954                0.965                       0.743                    0.860             0.809             0.839                  0.929
+Laplace_skaters                     1.097                1.009                       1.170                    0.848             0.669             0.686                  1.104
+WeightedConformal                   0.999                0.986                       0.967                    1.004             0.925             0.903                  0.992
+SplitConformal                      1.000                1.000                       1.000                    1.000             1.000             1.000                  1.000
+CSP_Legacy                          1.888                1.458                       1.088                    0.924             0.811             1.096                  1.363
+
+=== UCFB v1 TRACK B (H>1 Multi-Step) — split=sealed_lockbox (88 datasets, 847 windows) ===
+           method  n_ds  n_win  rel_CRPS_vs_Lap  skill_Hgt1  rel_MSIS_vs_Lap  win_CRPS_%  cov95  faults  med_wall_s
+1  CEP_C4_d92c2fa    88    847           0.5462      0.4538           0.5490     76.6234 0.9349       0      0.1086
+2       CSP_Ultra    88    847           0.6593      0.3407           0.9857     53.8371 0.6669       0      0.1430
+3             CSP    88    847           0.6649      0.3351           0.6730     57.1429 0.9068       0      0.0265
+4        CSP_Plus    88    847           0.6755      0.3245           0.9107     50.2952 0.7146       0      0.0919
+5      CSP_Legacy    88    847           0.6881      0.3119           0.6922     52.6564 0.9130       0      0.0012
+6  Laplace_0.17.0    88    847           1.0000      0.0000           1.0000      0.0000 0.9578       0      2.5433
+
+=== UCFB v1 JOINT DUAL-HORIZON SCORE (split=sealed_lockbox) ===
+       method  rel_WIS_7pillar  skill_H1  rel_CRPS_vs_Lap  skill_Hgt1  UCFB_Joint_Skill
+1    CSP_Plus           0.6667    0.3333           0.6755      0.3245            0.3289
+2   CSP_Ultra           0.6871    0.3129           0.6593      0.3407            0.3268
+3         CSP           0.7223    0.2777           0.6649      0.3351            0.3064
+4  CSP_Legacy           1.1886   -0.1886           0.6881      0.3119            0.0616

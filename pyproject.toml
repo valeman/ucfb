@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ucfb"
+version = "1.0.0"
+description = "Unified Conformal Forecasting Benchmark (UCFB): Dual-Horizon, Seven-Pillar, Zero-Leak Evaluation Suite"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Valery Manokhin", email = "val@valeriy.ai" }]
+dependencies = ["numpy>=1.22", "pandas>=2.0", "scipy>=1.10"]
+
+[project.urls]
+Homepage = "https://conformalbenchmark.org"
+Source = "https://github.com/valeman/ucfb"
+Issues = "https://github.com/valeman/ucfb/issues"

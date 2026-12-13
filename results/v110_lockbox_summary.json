@@ -1,0 +1,60 @@
+{
+  "project_tycho_track_a": {
+    "unit_id": "p12__arrow__project_tycho",
+    "wis": 17.5859,
+    "base_wis": 50.2630,
+    "rel_wis": 0.3499,
+    "cov95": 0.964,
+    "cov90": 0.940,
+    "wall_s": 7.00,
+    "status": "ok"
+  },
+  "sealed_lockbox": [
+    {
+      "method": "CSP_Ultra_v110",
+      "n_ds": 88,
+      "n_win": 847,
+      "rel_crps": 0.6386,
+      "rel_msis": 0.5877,
+      "win_crps_pct": 65.41,
+      "cov95": 0.9287,
+      "faults": 0,
+      "med_wall_s": 0.2674
+    },
+    {
+      "method": "CSP_Plus_v110",
+      "n_ds": 88,
+      "n_win": 847,
+      "rel_crps": 0.6425,
+      "rel_msis": 0.5920,
+      "win_crps_pct": 63.52,
+      "cov95": 0.9284,
+      "faults": 0,
+      "med_wall_s": 0.2139
+    }
+  ],
+  "all_242": [
+    {
+      "method": "CSP_Ultra_v110",
+      "n_ds": 242,
+      "n_win": 2534,
+      "rel_crps": 0.6875,
+      "rel_msis": 0.6721,
+      "win_crps_pct": 64.05,
+      "cov95": 0.8957,
+      "faults": 0,
+      "med_wall_s": 0.2898
+    },
+    {
+      "method": "CSP_Plus_v110",
+      "n_ds": 242,
+      "n_win": 2534,
+      "rel_crps": 0.6909,
+      "rel_msis": 0.6757,
+      "win_crps_pct": 62.83,
+      "cov95": 0.8959,
+      "faults": 0,
+      "med_wall_s": 0.2602
+    }
+  ]
+}

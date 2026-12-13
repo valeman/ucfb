@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=teal!70!black,
+  urlcolor=blue!65!black
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{The Unified Conformal Forecasting Benchmark (UCFB v1):}\\
+\large A Dual-Horizon, Seven-Pillar, Zero-Leak Evaluation of Distribution-Free\\
+Probabilistic Time-Series Forecasters}
+
+\author{Valery Manokhin, PhD\\
+\small \texttt{val@valeriy.ai} \quad$\cdot$\quad ORCID: \texttt{0000-0003-4040-554X}\\
+\small Live Leaderboard \& Reproducible Artifacts: \url{https://conformalbenchmark.org}}
+
+\date{December 2026 \quad (Frozen \texttt{UCFB v1} Preprint)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Empirical evaluation of probabilistic time-series forecasting methods remains fragmented across disjoint one-step ($H=1$) conformal studies, multi-step ($H>1$) foundation-model benchmarks, and unbalanced corpora dominated by a single domain or frequency. We introduce the \textbf{Unified Conformal Forecasting Benchmark (UCFB~v1)}, a reproducible, cryptographically locked, dual-horizon benchmark consolidating \textbf{346 unique canonical time-series datasets} across \textbf{seven equal-weight domain pillars} (Energy/Grid/Weather, Mobility/Traffic, Macro/Economics, Retail/Supply/Health, Cloud/IoT/Web, High-Frequency BOOM, and Multi-Asset Finance). UCFB~v1 enforces a deterministic SHA-256 canonical-base three-way split (\texttt{dev\_fast}, \texttt{dev\_confirm}, and a strictly one-shot \texttt{sealed\_lockbox}) guaranteeing zero cross-split leakage across frequency views of the same series, and evaluates every method under strict failure penalties ($100\times$ cap on any exception or non-finite output; no silent drops), 10,000-draw stratified/clustered bootstrap 95\% confidence intervals, Benjamini--Hochberg FDR adjusted Diebold--Mariano (DM) tests, and Hansen--Lunde--Nason Model Confidence Sets (MCS).
+
+Evaluating 13 methods on Track~A ($H=1$, 336 active units) and 6 reference methods (plus one-shot \texttt{CSP~v1.1.0} confirmation) on Track~B ($H>1$, 242 datasets / 2,534 matched \texttt{Laplace 0.17.0} windows) yields three headline findings:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Adaptive Conformal Seasonal Pools dominate $H=1$ across all seven domains:} \texttt{CSP\_Ultra} ($0.6627$ rel WIS, 95\% CI $[0.5847, 0.7509]$, DM $t=-8.40$, BH-FDR $p=1.67\times 10^{-14}$, $\text{MCS } p=1.000$) and \texttt{CSP\_Plus} ($0.6858$, $[0.6201, 0.7524]$, $0.80$\,s median runtime, $0$ faults, $\text{MCS } p=0.413$) are the \textbf{sole two methods in the 95\% MCS}, beating every classical conformal baseline (\texttt{BCACI\_clip} $0.8297$, \texttt{RCI} $0.8574$, \texttt{EnbPI\_Ridge} $0.8618$, \texttt{DtACI} $0.8761$) and \texttt{Laplace\_skaters} ($0.9161$, $11.5\times$ slower than \texttt{CSP\_Plus}).
+  \item \textbf{Horizon regime dictates architecture:} On Track~B ($242$ datasets / $2,534$ windows), the horizon-gated \texttt{CEP\_C4\_d92c2fa} ensemble achieves \textbf{$0.5965$ rel CRPS} ($[0.5338, 0.6621]$, $-40.4\%$ vs \texttt{Laplace 0.17.0}, DM $t=-9.59$, BH-FDR $p=7.25\times 10^{-18}$), $0.5845$ rel MSIS, $72.9\%$ win rate ($76.6\%$ on \texttt{sealed\_lockbox}), $0.918$ empirical 95\% coverage ($0.935$ lockbox), and $27\times$ speedup ($0.096$\,s vs $2.591$\,s), standing as the \textbf{sole member of the 95\% MCS ($\text{MCS } p=1.000$; all rivals rejected at $p\le 0.027$)}.
+  \item \textbf{Dual-horizon diagnostics expose and resolve recursive rollout collapse:} Under naive recursive 1-step point feedback (\texttt{CSP~v1.0.1}), \texttt{CSP\_Plus} and \texttt{CSP\_Ultra} collapse to $0.678$ and $0.622$ multi-step 95\% coverage. Replacing recursive rollouts with direct $k$-step volatility-normalized conformal pools (\texttt{CSP~v1.1.0}) lifts one-shot \texttt{sealed\_lockbox} 95\% coverage by \textbf{$+26.2$ pp} ($0.667 \to 0.929$), cuts MSIS by \textbf{$-40.4\%$} ($0.986 \to 0.588$), improves CRPS ($0.659 \to 0.639$), and eliminates the sole Track~A fault (\texttt{project\_tycho} rel WIS $0.3499$, $0$ faults).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{Cryptographic Manifest Provenance:} Split salt \texttt{UCFB\_V1\_GLOBAL\_SPLIT\_2026}; \texttt{zero\_leak\_verified = true}.\\
+{\scriptsize Track~A SHA-256: \texttt{1c565cdc51367fb20448ca8709c5bb5d853170bf17f9aa6c270d4a74f83f286d}\\
+Track~B SHA-256: \texttt{2c8f1eb72ecedcc741dcee39cea08dfc6749392b1658500555da32e04e19b3e5}}
+
+\section{Introduction}
+Distribution-free probabilistic time-series forecasting has advanced rapidly across adaptive conformal inference (ACI; Gibbs \& Cand\`es, 2021), ensemble conformal prediction (EnbPI; Xu \& Xie, 2021), aggregated and dynamically tuned online conformal trackers (AgACI; Zaffran et al., 2022; DtACI; Gibbs \& Cand\`es, 2024), Conformal Seasonal Pools (CSP), and Conformal Ensemble Predictors (CEP). Yet benchmarking practice lags methodological progress along four dimensions: (i) \emph{horizon fragmentation} between $H=1$ online papers and $H>1$ multi-step benchmarks; (ii) \emph{domain imbalance}, where high-frequency telemetry or macroeconomic collections overwhelm global averages; (iii) \emph{cross-frequency leakage}, where multiple sampling views of one series enter both development and test splits; and (iv) \emph{silent failure masking}, where exceptions or non-finite forecasts are dropped rather than penalized.
+
+\textbf{UCFB~v1} resolves all four failure modes in a single open, auditable harness uniting three major forecasting corpora plus a 45-asset multi-asset financial panel into \textbf{346 unique canonical datasets} across \textbf{seven equal-weight domain pillars}, paired with formal multiple-testing and Model Confidence Set inference.
+
+\section{Benchmark Architecture \& Zero-Leak Protocol}
+\subsection{Seven Equal-Weight Domain Pillars}
+Every dataset is deduplicated by normalized canonical base name (\texttt{canonical\_base}) before split assignment:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Track~A ($H=1$ online rolling-origin):} 338 unique canonical units (336 active non-zero baseline units scored across all 13 methods): \texttt{P1\_Energy\_Grid\_Weather} (80), \texttt{P2\_Mobility\_Traffic} (36), \texttt{P3\_Macro\_Economics\_Classic} (31), \texttt{P4\_Retail\_Supply\_Health} (21), \texttt{P5\_Cloud\_IoT\_Web} (20), \texttt{P6\_HighFreq\_BOOM} (96), and \texttt{P7\_MultiAsset\_Finance} (54).
+  \item \textbf{Track~B ($H>1$ multi-step matched windows):} 246 dataset-views (242 valid matched against \texttt{Laplace 0.17.0} across 2,534 exact windows; 170 unique canonical bases; 162 shared across both tracks).
+\end{itemize}
+
+\subsection{Deterministic SHA-256 Three-Way Split \& Strict Failure Scoring}
+Each \texttt{canonical\_base} is hashed deterministically with salt \texttt{UCFB\_V1\_GLOBAL\_SPLIT\_2026} into \texttt{dev\_fast} ($\approx 25\%$), \texttt{dev\_confirm} ($\approx 35\%$), and \texttt{sealed\_lockbox} ($\approx 40\%$), verified to have zero canonical overlap across Track~A $\cup$ Track~B. Track~A scores multi-level Weighted Interval Score (11 central levels $10\%$--$98\%$ plus median) normalized to \texttt{SplitConformal} ($\text{rel\_wis} = \text{clip}(\text{WIS}/\text{WIS}_{\text{base}}, 0.01, 100.0)$), averaged geometrically within each pillar and then equally across all 7 pillars. Any crash, timeout, NaN/Inf, or quantile failure receives the maximum clipped penalty ratio $100.0$ (no silent drops or baseline imputation). Track~B evaluates exact matched windows against \texttt{Laplace 0.17.0} via dataset-equal geometric mean relative CRPS and MSIS95.
+
+\section{Track A ($H=1$) Empirical Results}
+Table~\ref{tab:track_a} and Figure~\ref{fig:track_a_forest} summarize Track~A across all 336 active units. \texttt{CSP\_Ultra} ($0.6627$, DM $t=-8.40$, BH-FDR $p=1.67\times 10^{-14}$) and \texttt{CSP\_Plus} ($0.6858$, $0.80$\,s median wall time, $0$ faults) are the only two methods retained in the 95\% Hansen--Lunde--Nason MCS; all 11 rivals are statistically rejected ($p \le 0.010$). Head-to-head across all 336 units, \texttt{CSP\_Ultra} outperforms \texttt{BCACI\_clip} by $-20.1\%$ ($0.7987$, $p=1.08\times 10^{-9}$, $265\text{W}/71\text{L}$) and \texttt{Laplace\_skaters} by $-27.7\%$ ($0.7234$, $p=1.09\times 10^{-9}$, $266\text{W}/65\text{L}$), while \texttt{CSP\_Plus} beats \texttt{Laplace\_skaters} by $-25.1\%$ ($p=1.53\times 10^{-8}$) at $11.5\times$ lower latency.
+
+\begin{table}[t]
+\centering
+\caption{Track~A ($H=1$, \texttt{all}, $n=336$ units, 7 equal-weight pillars). Stratified 10,000-draw bootstrap 95\% CIs, paired DM $t$ and BH-FDR $p$ vs \texttt{SplitConformal}, and 2,000-draw Hansen--Lunde--Nason MCS $p$-values.}
+\label{tab:track_a}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{rlrrrrrrrrr}
+\toprule
+\# & Method & rel WIS & 95\% Boot CI & DM $t$ & BH-FDR $p$ & MCS $p$ & W/L & cov95 & Faults & Med s \\
+\midrule
+1 & \textbf{\texttt{CSP\_Ultra} (v1.0.1)} & \textbf{0.6627} & $[0.5847, 0.7509]$ & $-8.40$ & $1.67\text{e-}14$ & \textbf{1.0000} & 295/41 & 0.962 & 1* & 4.34 \\
+2 & \textbf{\texttt{CSP\_Plus} (v1.0.1)} & \textbf{0.6858} & $[0.6201, 0.7524]$ & $-7.85$ & $2.40\text{e-}13$ & \textbf{0.4125} & 269/67 & 0.971 & 0 & \textbf{0.80} \\
+3 & \texttt{CSP} (v1.0.1) & 0.7340 & $[0.6585, 0.8100]$ & $-6.11$ & $4.43\text{e-}09$ & 0.0100 & 180/156 & 0.946 & 0 & \textbf{0.32} \\
+4 & \texttt{BCACI\_clip} & 0.8297 & $[0.7880, 0.8703]$ & $-6.67$ & $2.26\text{e-}10$ & 0.0100 & 257/79 & 0.946 & 0 & 0.49 \\
+5 & \texttt{RCI} & 0.8574 & $[0.8208, 0.8916]$ & $-7.50$ & $1.85\text{e-}12$ & 0.0020 & 298/38 & 0.934 & 0 & 0.23 \\
+6 & \texttt{EnbPI\_Ridge} & 0.8618 & $[0.8232, 0.8979]$ & $-6.22$ & $2.80\text{e-}09$ & 0.0020 & 286/50 & 0.938 & 0 & 0.29 \\
+7 & \texttt{AgACI\_EnbPI} & 0.8749 & $[0.8271, 0.9257]$ & $-5.45$ & $1.29\text{e-}07$ & 0.0100 & 285/51 & 0.937 & 0 & 5.21 \\
+8 & \texttt{DtACI} & 0.8761 & $[0.8467, 0.9041]$ & $-8.12$ & $5.98\text{e-}14$ & 0.0005 & 268/68 & 0.924 & 0 & 1.10 \\
+9 & \texttt{RollingOriginCP} & 0.8847 & $[0.8550, 0.9135]$ & $-7.38$ & $3.33\text{e-}12$ & 0.0000 & 235/101 & 0.897 & 0 & 0.85 \\
+10 & \texttt{Laplace\_skaters} & 0.9161 & $[0.8343, 1.0105]$ & $-2.56$ & $1.17\text{e-}02$ & 0.0100 & 192/144 & 0.950 & 0 & 9.23 \\
+11 & \texttt{WeightedConformal} & 0.9690 & $[0.9561, 0.9806]$ & $-3.40$ & $9.08\text{e-}04$ & 0.0000 & 149/183 & 0.915 & 0 & 0.07 \\
+12 & \texttt{SplitConformal} & 1.0000 & $[1.0000, 1.0000]$ & $0.00$ & $1.00\text{e+}00$ & 0.0000 & 0/0 & 0.915 & 0 & 0.08 \\
+13 & \texttt{CSP\_Legacy} & 1.3631 & $[1.2015, 1.5484]$ & $+5.54$ & $8.92\text{e-}08$ & 0.0000 & 95/241 & 0.937 & 0 & 0.02 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig1_track_a_forest.pdf}
+  \caption{Track~A ($H=1$, $n=336$ units) equal-weight 7-pillar geometric mean relative WIS with 95\% stratified bootstrap CIs. Only \texttt{CSP\_Ultra} and \texttt{CSP\_Plus} remain inside the 95\% Model Confidence Set.}
+  \label{fig:track_a_forest}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\linewidth]{figures/fig2_pillar_heatmap.pdf}
+  \caption{Track~A ($H=1$, $n=336$) domain-pillar disaggregation across all seven equal-weight pillars. Bold entries mark the best method per pillar. \texttt{CSP\_Ultra} wins 6 of 7 pillars under \texttt{v1.0.1} and all 7 of 7 after resolving the single \texttt{project\_tycho} positivity guard in \texttt{v1.1.0}.}
+  \label{fig:pillar_heatmap}
+\end{figure}
+
+\textbf{Fault Audit (\texttt{project\_tycho}):} On \texttt{sealed\_lockbox} ($n=128$), \texttt{CSP\_Plus} placed \#1 ($0.6667$, $[0.5350, 0.8011]$, $0$ faults) ahead of \texttt{CSP\_Ultra~v1.0.1} ($0.6871$, $1$ fault) solely because \texttt{CSP\_Ultra~v1.0.1} received a $100\times$ failure penalty on \texttt{p12\_\_arrow\_\_\allowbreak project\_tycho} (\texttt{P4\_Retail\_\allowbreak Supply\_Health}), where the validation prefix was positive (selecting \texttt{LogHoltRobPool}) but the full training window contained late zeros. Gating \texttt{LogHoltRobPool} on $\min(y_{\text{full}})>0$ in \texttt{CSP~v1.1.0} eliminates the crash and achieves \textbf{$\text{rel\_wis}=0.3499$} ($-65.0\%$ vs \texttt{SplitConformal}, $\text{cov95}=0.964$), lifting \texttt{CSP\_Ultra~v1.1.0} cleanly to \#1 on \texttt{sealed\_lockbox} ($0.6424$) and across all 7/7 pillars with $0$ faults. Figure~\ref{fig:lockbox_gen} confirms strong zero-leak generalization between \texttt{dev\_confirm} and \texttt{sealed\_lockbox}.
+
+\section{Track B ($H>1$) Multi-Step Results \& Direct Conformal Recovery}
+Table~\ref{tab:track_b} and Figure~\ref{fig:dual_pareto} show Track~B across 242 datasets (2,534 matched \texttt{Laplace 0.17.0} windows) and the one-shot \texttt{sealed\_lockbox} partition (88 datasets / 847 windows). \texttt{CEP\_C4\_d92c2fa} decisively wins Track~B ($\text{rel CRPS}=0.5965$, $\text{rel MSIS}=0.5845$, $72.9\%$ win rate, $\text{cov95}=0.918$, $27\times$ faster than \texttt{Laplace 0.17.0}, sole member of the 95\% MCS at $p=1.000$).
+
+Crucially, Track~B reveals why naive recursive 1-step point feedback (\texttt{CSP\_Plus}/\texttt{CSP\_Ultra v1.0.1}) collapses multi-step coverage ($\text{cov95}=0.622$--$0.678$, $\text{MSIS}>1.03$): feeding predicted points back into \texttt{update()} injects zero pseudo-residuals, shrinking EWMA volatility scale and signaling false coverage to ACI. Replacing recursive rollouts with direct $k$-step volatility-normalized conformal residual pools (\texttt{CSP~v1.1.0}) was tuned strictly on \texttt{dev\_fast}/\texttt{dev\_confirm} and then confirmed one-shot on \texttt{sealed\_lockbox}: \texttt{CSP\_Ultra~v1.1.0} jumped from $0.667$ to \textbf{$0.929$ 95\% coverage} ($+26.2$ pp), cut MSIS by \textbf{$-40.4\%$} ($0.986 \to 0.588$), improved CRPS ($0.659 \to 0.639$), and boosted win rate vs \texttt{Laplace 0.17.0} from $53.8\%$ to $65.4\%$ with $0$ faults.
+
+\begin{table}[t]
+\centering
+\caption{Track~B ($H>1$ multi-step matched windows vs \texttt{Laplace 0.17.0}): frozen \texttt{UCFB v1} baseline methods plus one-shot \texttt{CSP~v1.1.0} direct multi-step confirmation.}
+\label{tab:track_b}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Split & Method & rel CRPS & 95\% Cluster CI & rel MSIS & MCS $p$ & Win \% & cov95 & Med s \\
+\midrule
+\texttt{all} & \textbf{\texttt{CEP\_C4\_d92c2fa}} & \textbf{0.5965} & $[0.5338, 0.6621]$ & \textbf{0.5845} & \textbf{1.0000} & \textbf{72.9\%} & \textbf{0.918} & \textbf{0.096} \\
+(242 ds, & \textbf{\texttt{CSP\_Ultra v1.1.0} (Direct)} & \textbf{0.6875} & \textit{one-shot conf.} & \textbf{0.6721} & --- & \textbf{64.0\%} & \textbf{0.896} & 0.290 \\
+2,534 win) & \textbf{\texttt{CSP\_Plus v1.1.0} (Direct)} & \textbf{0.6909} & \textit{one-shot conf.} & \textbf{0.6757} & --- & \textbf{62.8\%} & \textbf{0.896} & 0.260 \\
+ & \texttt{CSP\_Ultra v1.0.1} (Rec.) & 0.7091 & $[0.6282, 0.7978]$ & 1.1250 & 0.0270 & 54.8\% & 0.622 & 0.204 \\
+ & \texttt{CSP\_Plus v1.0.1} (Rec.) & 0.7216 & $[0.6428, 0.8060]$ & 1.0322 & 0.0270 & 54.4\% & 0.678 & 0.126 \\
+ & \texttt{CSP} (native direct) & 0.7333 & $[0.6583, 0.8114]$ & 0.7390 & 0.0270 & 56.7\% & 0.876 & \textbf{0.030} \\
+ & \texttt{Laplace\_0.17.0} & 1.0000 & $[1.0000, 1.0000]$ & 1.0000 & 0.0000 & --- & 0.956 & 2.591 \\
+\midrule
+\texttt{sealed\_} & \textbf{\texttt{CEP\_C4\_d92c2fa}} & \textbf{0.5462} & $[0.4441, 0.6542]$ & \textbf{0.5490} & \textbf{1.0000} & \textbf{76.6\%} & \textbf{0.935} & \textbf{0.109} \\
+\texttt{lockbox} & \textbf{\texttt{CSP\_Ultra v1.1.0} (Direct)} & \textbf{0.6386} & \textit{one-shot conf.} & \textbf{0.5877} & --- & \textbf{65.4\%} & \textbf{0.929} & 0.267 \\
+(88 ds, & \textbf{\texttt{CSP\_Plus v1.1.0} (Direct)} & \textbf{0.6425} & \textit{one-shot conf.} & \textbf{0.5920} & --- & \textbf{63.5\%} & \textbf{0.928} & 0.214 \\
+847 win) & \texttt{CSP\_Ultra v1.0.1} (Rec.) & 0.6593 & $[0.5375, 0.7881]$ & 0.9857 & 0.1840 & 53.8\% & 0.667 & 0.143 \\
+ & \texttt{CSP} (native direct) & 0.6649 & $[0.5417, 0.7934]$ & 0.6730 & 0.1840 & 57.1\% & 0.907 & \textbf{0.026} \\
+ & \texttt{CSP\_Plus v1.0.1} (Rec.) & 0.6755 & $[0.5493, 0.8093]$ & 0.9107 & 0.1840 & 50.3\% & 0.715 & 0.092 \\
+ & \texttt{Laplace\_0.17.0} & 1.0000 & $[1.0000, 1.0000]$ & 1.0000 & 0.0005 & --- & 0.958 & 2.543 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig3_dual_horizon_pareto.pdf}
+  \caption{\textbf{Dual-Horizon Pareto \& Calibration Diagnostic.} (a) Track~A ($H=1$) speed-vs-accuracy Pareto frontier: \texttt{CSP\_Plus} achieves $11.5\times$ speedup over \texttt{Laplace\_skaters} at $-25.1\%$ WIS. (b) Track~B ($H>1$, 242 datasets): \texttt{CEP\_C4\_d92c2fa} anchors the sharp/calibrated optimum, while the dashed arrow highlights \texttt{CSP~v1.1.0}'s direct $k$-step recovery from recursive coverage collapse ($0.622 \to 0.896$ overall; $0.667 \to 0.929$ on \texttt{sealed\_lockbox}).}
+  \label{fig:dual_pareto}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.66\linewidth]{figures/fig4_lockbox_vs_dev.pdf}
+  \caption{Zero-leak generalization across deterministic SHA-256 canonical-base splits (\texttt{dev\_confirm} vs \texttt{sealed\_lockbox}), demonstrating high cross-split stability without canonical overlap.}
+  \label{fig:lockbox_gen}
+\end{figure}
+
+\section{Conclusions \& Reproducibility}
+\texttt{UCFB v1} provides a cryptographically frozen, dual-horizon, seven-pillar standard for reproducible comparison of distribution-free probabilistic time-series forecasters. Future versioned releases (\texttt{UCFB v2}) will expand open-license domain coverage while preserving \texttt{UCFB v1} unchanged for permanent historical comparability. Both standalone \texttt{csp-forecaster v1.1.0} and the full \texttt{pyconformal} library ship the verified three-tier \texttt{CSP}/\texttt{CSP+}/\texttt{CSP-Ultra} engines with direct multi-step conformal calibration.
+
+\section*{References}
+\small
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Gibbs, I., \& Cand\`es, E. (2021). Adaptive conformal inference under distribution shift. \emph{NeurIPS 2021}.
+  \item Gibbs, I., \& Cand\`es, E. (2024). Conformal inference for online prediction with arbitrary distribution shifts. \emph{JMLR}, 25(162), 1--36.
+  \item Hansen, P.~R., Lunde, A., \& Nason, J.~M. (2011). The model confidence set. \emph{Econometrica}, 79(2), 453--497.
+  \item Xu, C., \& Xie, Y. (2021). Conformal prediction interval for dynamic time-series (EnbPI). \emph{ICML 2021}.
+  \item Zaffran, M., F\'eron, O., Goude, Y., Josse, J., \& Dieuleveut, A. (2022). Adaptive conformal predictions for time series (AgACI). \emph{ICML 2022}.
+\end{itemize}
+
+\end{document}
