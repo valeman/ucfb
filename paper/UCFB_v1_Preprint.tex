@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=0.88in]{geometry}
+\usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -22,68 +22,100 @@
 }
 
 \captionsetup{font=small,labelfont=bf}
-\setlength{\parskip}{0.42em}
+\setlength{\parskip}{0.40em}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{3em}
 
 \title{\textbf{Unified Conformal Forecasting Benchmark (UCFB~v1.1):}\\
-\large A Dual-Horizon, Seven-Pillar, Zero-Leak Evaluation of Distribution-Free\\
-Probabilistic Time-Series Forecasters}
+\large A Dual-Horizon, Seven-Pillar, Canonical-Split Evaluation of\\
+Conformal and Statistical Probabilistic Forecasters}
 
 \author{Valery Manokhin, PhD\\
 \small \texttt{val@valeriy.ai} \quad$\cdot$\quad ORCID: \texttt{0000-0003-4040-554X}\\
 \small Live Leaderboard \& Reproducible Artifacts: \url{https://conformalbenchmark.org}}
 
-\date{December 2026 \quad (\texttt{UCFB v1.1} Preprint --- Frozen \texttt{v1} Splits)}
+\date{December 2026 \quad (\texttt{UCFB v1.1} Preprint --- Revised Protocol \& Audit Edition)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Empirical evaluation of probabilistic time-series forecasting methods remains fragmented across disjoint one-step ($H=1$) conformal studies, multi-step ($H>1$) foundation-model benchmarks, and unbalanced corpora dominated by a single domain or frequency. We introduce the \textbf{Unified Conformal Forecasting Benchmark (UCFB)}, a reproducible, cryptographically locked, dual-horizon benchmark consolidating \textbf{346 unique canonical time-series datasets} across \textbf{seven equal-weight domain pillars} (Energy/Grid/Weather, Mobility/Traffic, Macro/Economics, Retail/Supply/Health, Cloud/IoT/Web, High-Frequency BOOM, and Multi-Asset Finance). UCFB enforces a deterministic SHA-256 canonical-base three-way split (\texttt{dev\_fast}, \texttt{dev\_confirm}, and a strictly one-shot \texttt{sealed\_lockbox}) guaranteeing zero cross-split leakage across frequency views of the same series, and evaluates every method under strict failure penalties ($100\times$ cap on any exception or non-finite output; no silent drops), 10,000-draw stratified/clustered bootstrap 95\% confidence intervals, Benjamini--Hochberg FDR adjusted Diebold--Mariano (DM) tests, and Hansen--Lunde--Nason Model Confidence Sets (MCS).
+Empirical evaluation of probabilistic time-series forecasting methods remains fragmented across disjoint one-step ($H=1$) conformal studies and multi-step ($H>1$) benchmarks, frequently relying on unbalanced archives, cross-frequency split overlap, or silent omission of failing methods. We introduce the \textbf{Unified Conformal Forecasting Benchmark (UCFB)}, an auditable, dual-horizon benchmark consolidating \textbf{346 unique canonical time-series datasets} across \textbf{seven equal-weight domain pillars} (Energy/Grid/Weather, Mobility/Traffic, Macro/Economics, Retail/Supply/Health, Cloud/IoT/Web, High-Frequency BOOM, and Multi-Asset Finance). UCFB applies deterministic SHA-256 canonical-base grouping to keep known resampled frequency views together across \texttt{dev\_fast}, \texttt{dev\_confirm}, and \texttt{sealed\_lockbox} partitions, enforces strict failure penalties ($100\times$ clipped cap on any exception or non-finite output; no silent drops), and reports 10,000-draw stratified/cluster bootstrap 95\% confidence intervals, cross-dataset paired loss-differential tests with Benjamini--Hochberg FDR control, and 2,000-draw Hansen--Lunde--Nason Model Confidence Sets (MCS).
 
-Evaluating \textbf{18 methods on Track~A} ($H=1$, 336 active units) and \textbf{13 methods on Track~B} ($H>1$, 242 datasets / 2,534 matched \texttt{Laplace 0.17.0} windows) --- including the frozen \texttt{UCFB v1} baselines, direct multi-step \texttt{CSP~v1.1.0}, and all six unified statistical conformal forecasters from \texttt{conformalforecasting~v0.3.1} --- yields four headline findings:
+Evaluating \textbf{18 methods on Track~A} ($H=1$, 336 active units) and \textbf{13 methods on Track~B} ($H>1$, 242 matched views / 228 unique datasets / 2,534 \texttt{Laplace 0.17.0} windows) --- explicitly separating frozen \texttt{UCFB v1} baselines, post-\texttt{v1} \texttt{CSP~v1.1.0} confirmation on the reused lockbox, and independently frozen \texttt{conformalforecasting~v0.3.1} models --- yields four findings:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Causal statistical conformal forecasters sweep Track~A (\#1--\#3 overall; \#1--\#5 on \texttt{sealed\_lockbox}):} \texttt{ConformalAuto\allowbreak Forecast} ($0.6349$ rel WIS, 95\% CI $[0.5715, 0.6976]$, DM $t=-9.29$, BH-FDR $p=3.75\times 10^{-17}$, $\text{MCS } p=1.000$, $\text{cov95}=0.951$, $0.26$\,s), \texttt{ConformalAuto\allowbreak ARIMA} ($0.6404$, $0.26$\,s), and \texttt{ConformalAuto\allowbreak ETS} ($0.6550$, $0.19$\,s) take \#1--\#3 with \textbf{zero faults} and win \textbf{6 of 7 domain pillars}, running $17\times$--$23\times$ faster than \texttt{CSP\_Ultra} ($0.6627$, $4.34$\,s) and $35\times$--$48\times$ faster than \texttt{Laplace\_skaters} ($0.9161$, $9.23$\,s). On \texttt{sealed\_lockbox} ($n=128$), \texttt{ConformalAuto*} sweeps \#1--\#5 led by \texttt{ConformalAuto\allowbreak Forecast} ($0.6156$, $\text{cov95}=0.949$).
-  \item \textbf{Horizon regime dictates architecture on Track~B ($H>1$):} Across 242 datasets / 2,534 matched windows, the horizon-gated \texttt{CEP\_C4\_d92c2fa} ensemble achieves \textbf{$0.5965$ rel CRPS} ($[0.5338, 0.6621]$, $-40.4\%$ vs \texttt{Laplace 0.17.0}, DM $t=-9.59$, BH-FDR $p=1.57\times 10^{-17}$, $\text{MCS } p=1.000$), $0.5845$ rel MSIS, $72.9\%$ win rate ($76.6\%$ lockbox), and $0.096$\,s median wall time.
-  \item \textbf{Open-source \texttt{conformalforecasting~v0.3.1} sweeps \#2--\#5 overall (\#1--\#4 open-source) on Track~B:} \texttt{ConformalAuto\allowbreak ETS} ($0.6483$ CRPS, $\text{cov95}=0.930$), \texttt{ConformalAuto\allowbreak ARIMA} ($0.6617$ CRPS, $0.6475$ MSIS, $0.032$\,s --- $81\times$ faster than \texttt{Laplace 0.17.0}), \texttt{ConformalAuto\allowbreak Forecast} ($0.6693$ CRPS, $0.6266$ MSIS --- \#1 open-source MSIS), and \texttt{ConformalAuto\allowbreak TBATS} ($0.6719$ CRPS; \#1 overall \texttt{sealed\_\allowbreak lockbox} MSIS at $0.5379$) all remain inside the 95\% MCS ($\text{MCS } p=0.1080$) with zero faults, ahead of \texttt{CSP\_\allowbreak Ultra~v1.1.0} ($0.6875$) and \texttt{CSP\_\allowbreak Plus~v1.1.0} ($0.6909$).
-  \item \textbf{Dual-horizon diagnostics expose and resolve recursive rollout collapse:} Under naive recursive 1-step feedback (\texttt{CSP~v1.0.1}), \texttt{CSP\_Plus} and \texttt{CSP\_Ultra} collapse to $0.678$ and $0.622$ multi-step 95\% coverage. Replacing recursive rollouts with direct $k$-step volatility-normalized conformal pools (\texttt{CSP~v1.1.0}) lifts \texttt{sealed\_lockbox} coverage by \textbf{$+26.2$ pp} ($0.667 \to 0.929$), cuts MSIS by \textbf{$-40.4\%$} ($0.986 \to 0.588$), and eliminates the sole Track~A fault (\texttt{project\_tycho}, rel WIS $0.3499$, $0$ faults).
+  \item \textbf{Lightweight causal statistical conformal forecasters lead Track~A at $17\times$--$48\times$ lower latency:} \texttt{ConformalAuto\allowbreak Forecast} ($0.6349$ rel WIS, 95\% CI $[0.5715, 0.6976]$, paired $t=-9.29$, BH-FDR $p=3.75\times 10^{-17}$, $\text{MCS } p=1.000$, $\text{cov95}=0.951$, $0.26$\,s), \texttt{ConformalAuto\allowbreak ARIMA} ($0.6404$, $0.26$\,s), and \texttt{ConformalAuto\allowbreak ETS} ($0.6550$, $0.19$\,s) rank \#1--\#3 with zero faults and win 6 of 7 domain pillars, while remaining statistically indistinguishable within the 95\% MCS alongside \texttt{CSP\_Ultra} ($0.6627$, $4.34$\,s; paired ratio $0.9581$, $[0.8729, 1.0230]$) and \texttt{CSP\_Plus} ($0.6858$, $0.80$\,s). On \texttt{sealed\_lockbox} ($n=128$), \texttt{ConformalAuto*} sweeps \#1--\#5 against frozen \texttt{v1} baselines and holds \#1--\#4 ($0.6156$--$0.6403$) ahead of post-\texttt{v1} \texttt{CSP\_Ultra~v1.1.0} ($0.6424$) and \texttt{ConformalAutoMFLES} ($0.6430$).
+  \item \textbf{Protocol-and-horizon regime sensitivity on Track~B ($H>1$):} Across 242 dataset-views / 2,534 windows, the horizon-gated \texttt{CEP\_C4\_d92c2fa} ensemble achieves \textbf{$0.5965$ rel CRPS} ($[0.5338, 0.6621]$, $-40.4\%$ vs \texttt{Laplace 0.17.0}, paired $t=-9.59$, BH-FDR $p=1.57\times 10^{-17}$, $\text{MCS } p=1.000$), $0.5845$ rel MSIS, $72.9\%$ win rate, and $0.096$\,s median wall time.
+  \item \textbf{Open-source \texttt{conformalforecasting~v0.3.1} leads all open methods on Track~B:} \texttt{ConformalAuto\allowbreak ETS} ($0.6483$ CRPS, $\text{cov95}=0.930$), \texttt{ConformalAuto\allowbreak ARIMA} ($0.6617$ CRPS, $0.6475$ MSIS, $0.032$\,s --- $81\times$ faster than \texttt{Laplace 0.17.0}), \texttt{ConformalAuto\allowbreak Forecast} ($0.6693$ CRPS, $0.6266$ MSIS), and \texttt{ConformalAuto\allowbreak TBATS} ($0.6719$ CRPS; \#1 lockbox MSIS at $0.5379$) all remain in the 95\% MCS ($\text{MCS } p=0.1080$) with zero faults, and rank even more favorably under 6-pillar equal weighting ($0.5909$--$0.6182$ vs \texttt{CSP\_Ultra~v1.1.0} $0.6414$).
+  \item \textbf{Multi-step diagnostics expose recursive rollout collapse and substantial direct-pool recovery:} Under recursive 1-step feedback (\texttt{CSP~v1.0.1}), \texttt{CSP\_Plus} and \texttt{CSP\_Ultra} drop to $0.678$ and $0.622$ multi-step 95\% coverage. Switching to direct $k$-step volatility-normalized pools (\texttt{CSP~v1.1.0}) produces a substantial recovery --- lifting reused-\texttt{lockbox} coverage by $+26.2$ pp ($0.667 \to 0.929$; overall $0.622 \to 0.896$, still below nominal $0.95$), cutting lockbox MSIS by $-40.4\%$ ($0.986 \to 0.588$), and resolving the sole \texttt{v1.0.1} Track~A fault (\texttt{project\_tycho}, rel WIS $0.3499$, $0$ faults).
 \end{enumerate}
 \end{abstract}
 
-\noindent\textbf{Cryptographic Manifest Provenance:} Split salt \texttt{UCFB\_V1\_GLOBAL\_SPLIT\_2026}; \texttt{zero\_\allowbreak leak\_\allowbreak verified = true} (frozen \texttt{v1} splits unchanged).
+\noindent\textbf{Cryptographic Artifact Provenance:} Split salt \texttt{UCFB\_V1\_GLOBAL\_SPLIT\_2026}; canonical-base split separation verified across Track~A $\cup$ Track~B (frozen \texttt{v1} splits unchanged in \texttt{v1.1}).
 
 \noindent{\scriptsize Track~A SHA-256: \texttt{1c565cdc51367fb20448ca8709c5bb5d853170bf17f9aa6c270d4a74f83f286d}\\
 Track~B SHA-256: \texttt{2c8f1eb72ecedcc741dcee39cea08dfc6749392b1658500555da32e04e19b3e5}}
 
 \section{Introduction}
-Distribution-free probabilistic time-series forecasting has advanced rapidly across adaptive conformal inference (ACI; Gibbs \& Cand\`es, 2021), ensemble conformal prediction (EnbPI; Xu \& Xie, 2021), aggregated and dynamically tuned online conformal trackers (AgACI; Zaffran et al., 2022; DtACI; Gibbs \& Cand\`es, 2024), Conformal Seasonal Pools (CSP), Conformal Ensemble Predictors (CEP), and unified causal conformal statistical engines (\texttt{conformal\allowbreak forecasting}: \texttt{Conformal\allowbreak AutoETS}, \texttt{Conformal\allowbreak AutoARIMA}, \texttt{Conformal\allowbreak AutoTheta}, \texttt{Conformal\allowbreak AutoMFLES}, \texttt{Conformal\allowbreak AutoTBATS}, and \texttt{Conformal\allowbreak AutoForecast}). Yet benchmarking practice lags methodological progress along four dimensions: (i) \emph{horizon fragmentation} between $H=1$ online papers and $H>1$ multi-step benchmarks; (ii) \emph{domain imbalance}, where high-frequency telemetry or macroeconomic collections overwhelm global averages; (iii) \emph{cross-frequency leakage}, where multiple sampling views of one series enter both development and test splits; and (iv) \emph{silent failure masking}, where exceptions or non-finite forecasts are dropped rather than penalized.
+Probabilistic time-series conformal methods have expanded rapidly across adaptive conformal inference (ACI; Gibbs \& Cand\`es, 2021), ensemble conformal prediction (EnbPI; Xu \& Xie, 2021), aggregated and dynamically tuned trackers (AgACI; Zaffran et al., 2022; DtACI; Gibbs \& Cand\`es, 2024), Conformal Seasonal Pools (CSP), Conformal Ensemble Predictors (CEP), and unified causal statistical conformal forecasters (\texttt{conformal\allowbreak forecasting}: \texttt{Conformal\allowbreak AutoETS}, \texttt{Conformal\allowbreak AutoARIMA}, \texttt{Conformal\allowbreak AutoTheta}, \texttt{Conformal\allowbreak AutoMFLES}, \texttt{Conformal\allowbreak AutoTBATS}, and \texttt{Conformal\allowbreak AutoForecast}). Yet empirical benchmarking still suffers from four recurring weaknesses: (i) \emph{protocol fragmentation} between online $H=1$ studies and batch $H>1$ evaluations; (ii) \emph{domain imbalance}, where one high-frequency or macroeconomic archive dominates aggregate scores; (iii) \emph{cross-frequency split overlap}, where resampled views of the same series appear in both development and test partitions; and (iv) \emph{silent failure masking}, where exceptions or non-finite forecasts are omitted rather than penalized.
 
-\textbf{UCFB} resolves all four failure modes in a single open, auditable harness uniting three major forecasting corpora plus a 45-asset multi-asset financial panel into \textbf{346 unique canonical datasets} across \textbf{seven equal-weight domain pillars}, paired with formal multiple-testing and Model Confidence Set inference. Release \texttt{UCFB v1.1} preserves the frozen \texttt{v1} SHA-256 splits and reference runs byte-for-byte while adding complete Track~A and Track~B evaluations for all six \texttt{conformalforecasting~v0.3.1} models and direct multi-step \texttt{CSP~v1.1.0}.
+\textbf{UCFB} addresses these four gaps within one open harness spanning \textbf{346 unique canonical datasets} across \textbf{seven domain pillars} for statistical and conformal forecasters. We scope our conclusions strictly to the 18 Track~A and 13 Track~B statistical/conformal configurations evaluated here (leaving pretrained time-series foundation models with contamination audits and fixed-point-forecaster calibrator studies to \texttt{UCFB v2}). We also frame ``distribution-free'' carefully: under temporal dependence, empirical conformal intervals provide adaptive long-run or approximate finite-sample calibration rather than exact conditional or simultaneous trajectory coverage guarantees.
 
-\section{Benchmark Architecture \& Zero-Leak Protocol}
-\subsection{Seven Equal-Weight Domain Pillars}
-Every dataset is deduplicated by normalized canonical base name (\texttt{canonical\_base}) before split assignment:
-\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-  \item \textbf{Track~A ($H=1$ online rolling-origin):} 338 unique canonical units (336 active non-zero baseline units scored across all 18 methods): \texttt{P1\_Energy\_Grid\_Weather} (80), \texttt{P2\_Mobility\_Traffic} (36), \texttt{P3\_Macro\_Economics\_Classic} (31), \texttt{P4\_Retail\_Supply\_Health} (21), \texttt{P5\_Cloud\_IoT\_Web} (20), \texttt{P6\_HighFreq\_BOOM} (96), and \texttt{P7\_MultiAsset\_Finance} (54).
-  \item \textbf{Track~B ($H>1$ multi-step matched windows):} 246 dataset-views (242 valid matched against \texttt{Laplace 0.17.0} across 2,534 exact windows; 170 unique canonical bases; 162 shared across both tracks), scored across all 13 methods.
-\end{itemize}
-
-\subsection{Deterministic SHA-256 Three-Way Split \& Strict Failure Scoring}
-Each \texttt{canonical\_base} is hashed deterministically with salt \texttt{UCFB\_V1\_GLOBAL\_SPLIT\_2026} into \texttt{dev\_fast} ($\approx 25\%$), \texttt{dev\_confirm} ($\approx 35\%$), and \texttt{sealed\_lockbox} ($\approx 40\%$), verified to have zero canonical overlap across Track~A $\cup$ Track~B. Track~A scores multi-level Weighted Interval Score (11 central levels $10\%$--$98\%$ plus median) normalized to \texttt{SplitConformal} ($\text{rel\_wis} = \text{clip}(\text{WIS}/\text{WIS}_{\text{base}}, 0.01, 100.0)$), averaged geometrically within each pillar and then equally across all 7 pillars. Any crash, timeout, NaN/Inf, or quantile failure receives the maximum clipped penalty ratio $100.0$ (no silent drops or baseline imputation). Track~B evaluates exact matched windows against \texttt{Laplace 0.17.0} via dataset-equal geometric mean relative CRPS and MSIS95.
-
-\section{Track A (\texorpdfstring{$H=1$}{H=1}) Empirical Results}
-Table~\ref{tab:track_a} and Figure~\ref{fig:track_a_forest} summarize Track~A across all 336 active units and 18 methods. All six \texttt{conformalforecasting~v0.3.1} models complete every unit with \textbf{zero faults} and median latency $0.19$--$0.26$\,s. \texttt{ConformalAuto\allowbreak Forecast} ranks \#1 overall ($0.6349$, DM $t=-9.29$, BH-FDR $p=3.75\times 10^{-17}$, $\text{MCS } p=1.000$, $\text{cov95}=0.951$, $299\text{W}/37\text{L}$ vs \texttt{SplitConformal}), followed closely by \texttt{ConformalAuto\allowbreak ARIMA} (\#2, $0.6404$, $\text{cov95}=0.952$) and \texttt{ConformalAuto\allowbreak ETS} (\#3, $0.6550$, $0.19$\,s, $300\text{W}/36\text{L}$). Seven methods remain in the 95\% Hansen--Lunde--Nason MCS (five \texttt{ConformalAuto*} models plus \texttt{CSP\_Ultra} and \texttt{CSP\_Plus}), while all classical conformal baselines (\texttt{BCACI\_clip} $0.8297$, \texttt{RCI} $0.8574$, \texttt{EnbPI\_Ridge} $0.8618$, \texttt{DtACI} $0.8761$) and \texttt{Laplace\_skaters} ($0.9161$) are strongly rejected ($p \le 0.0015$). Head-to-head across all 336 units, \texttt{ConformalAuto\allowbreak Forecast} outperforms \texttt{CSP\_Plus} by $-7.4\%$ ($0.9258$, $[0.8882, 0.9642]$, $p=0.0136$, $200\text{W}/128\text{L}$) and \texttt{Laplace\_skaters} by $-30.7\%$ ($0.6931$, $[0.6136, 0.7660]$, DM $t=-7.99$, $p=2.19\times 10^{-14}$, $258\text{W}/72\text{L}$) at $35\times$ lower latency.
+\section{Benchmark Architecture, Governance \& Statistical Protocol}
+\subsection{Corpus Reconciliation, Exclusions \& Leakage Boundaries}
+Table~\ref{tab:protocol} reconciles every candidate unit, exclusion, weighting scheme, and execution boundary across both tracks. Every dataset is normalized to a canonical base identifier (\texttt{canonical\_base}) and assigned deterministically via SHA-256 with salt \texttt{UCFB\_V1\_GLOBAL\_SPLIT\_2026} into \texttt{dev\_fast} ($\approx 25\%$), \texttt{dev\_confirm} ($\approx 35\%$), and \texttt{sealed\_lockbox} ($\approx 40\%$), verified to have zero canonical-base overlap across Track~A $\cup$ Track~B.
 
 \begin{table}[t]
 \centering
-\caption{Track~A ($H=1$, \texttt{all}, $n=336$ units, 7 equal-weight pillars, 18 methods). Stratified 10,000-draw bootstrap 95\% CIs, paired DM $t$ and BH-FDR $p$ vs \texttt{SplitConformal}, and 2,000-draw Hansen--Lunde--Nason MCS $p$-values.}
+\caption{UCFB~v1.1 Protocol, Corpus Reconciliation, Exclusions, and Execution Boundaries.}
+\label{tab:protocol}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+Dimension & Track~A ($H=1$ Online Rolling-Origin) & Track~B ($H>1$ Multi-Step Matched Windows) \\
+\midrule
+Candidate $\to$ Scored & 338 units $\to$ \textbf{336 active units} (18 methods) & 246 views $\to$ \textbf{242 views} (228 datasets, 168 bases, 13 methods) \\
+Pre-Scoring Exclusions & 2 constant BOOM units (\texttt{boom\_ds-1195-10S}, & 4 half-hourly Australian electricity views ($H=336, m=48$) \\
+ & \texttt{boom\_ds-153-T}): \texttt{SplitConformal} $\text{WIS}=0$ & lacking \texttt{Laplace 0.17.0} windows (Track~B covers $H=4..168$) \\
+Pillar Coverage & All 7 pillars: P1 (80), P2 (36), P3 (31), P4 (21), & 6 of 7 pillars: P1 (81), P2 (43), P3 (61), P4 (31), \\
+ & P5 (20), P6 BOOM (96), P7 Finance (54) & P5 (15), P7 Finance (11); P6 BOOM absent (0 windows) \\
+Primary Metric \& Ref. & 11-level WIS ($\alpha\in\{0.02,0.05,0.1..0.9\}$) / \texttt{SplitConformal} & 200-pt CRPS \& MSIS95 / \texttt{Laplace 0.17.0} (2,534 windows) \\
+Aggregation Weighting & 7 equal-weight pillars (pillar GM $\to$ grand GM) & Dataset-equal GM (primary); 6-pillar GM sensitivity reported \\
+Failure Penalty Policy & Strict $100\times$ clipped cap $[0.01, 100.0]$; no drops & Strict $100\times$ clipped cap $[0.01, 100.0]$; no drops \\
+Hardware \& Threading & \multicolumn{2}{l}{16-core AMD EPYC-Milan, 61\,GiB RAM; single-threaded workers (\texttt{OPENBLAS/OMP/CSP\_N\_JOBS=1})} \\
+Timing \& Timeout & End-to-end fit + calibration + batch-10 roll; 180\,s cap & End-to-end fit + calibration + multi-alpha forecast per window \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Explicit Leakage \& Causality Scope:} We distinguish three separate properties rather than bundling them under an unqualified ``zero-leak'' label: (1) \emph{Manifest identity \& canonical-base separation} --- verified by SHA-256 hashes, grouping known resampled views of the same series into one split, though hashing alone cannot detect mislabeled external duplicates or unobserved cross-series dependencies from a shared provider; (2) \emph{Origin-level causal availability} --- on Track~A, each method fits only on $y_{\text{train}}$ and advances strictly causally in batch-10 steps where step $j$ observes only actuals strictly preceding origin $t_j$ (and scaling/calibration never sees future targets); on Track~B, every method receives only the exact historical prefix $h_{\text{used}}$ available at the forecast origin; (3) \emph{Version-by-version lockbox governance}:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Frozen \texttt{UCFB v1} baselines} (12 Track~A methods and 5 Track~B baselines): configurations locked prior to lockbox scoring.
+  \item \textbf{Post-\texttt{v1} \texttt{CSP~v1.1.0}} (diagnostic follow-up): the \texttt{project\_tycho} positivity guard was triggered by inspecting the visible \texttt{v1} lockbox fault, while direct $k$-step residual pools were tuned on \texttt{dev\_fast}/\texttt{dev\_confirm} and confirmed on the \emph{reused} \texttt{sealed\_lockbox}. We therefore classify \texttt{CSP~v1.1.0} as a \textbf{post-\texttt{v1} confirmation on the reused lockbox}, not a fresh blinded holdout.
+  \item \textbf{Independently frozen \texttt{conformalforecasting~v0.3.1}} (6 \texttt{ConformalAuto*} models): developed and published on PyPI independently of UCFB before ever being evaluated on Track~A or Track~B, providing a genuinely \textbf{out-of-benchmark, zero-touch} evaluation on all 336 Track~A units and 242 Track~B views.
+\end{itemize}
+
+\subsection{Statistical Inference, CRPS Definition \& Baseline Specifications}
+\textbf{Exact Loss Vectors, Resampling Units \& Hypothesis Families:} On Track~A, each method $m$ and unit $i$ produces the clipped log-ratio $L_{i,m} = \log\,\text{clip}(\text{WIS}_{i,m}/\text{WIS}_{i,\text{base}}, 0.01, 100.0)$, matching the leaderboard's geometric estimand. Confidence intervals use 10,000-draw \emph{pillar-stratified} bootstrap resampling of units within each of the 7 pillars; Hansen--Lunde--Nason MCS (2,000 draws) uses pillar-equal row weights $w_i \propto 1/n_{p(i)}$ over units. On Track~B, window-level clipped log-CRPS ratios are first averaged within each dataset-view $d$ to form one cluster-level summary $\bar{L}_{d,m}$ (so overlapping windows within a dataset are never treated as independent evidence); 10,000-draw bootstrap CIs and 2,000-draw MCS resample dataset-view clusters $d\in\{1,\dots,242\}$. Reported paired $t$-statistics are two-sided paired tests on cross-dataset log-loss differentials ($\bar{L}_{d,m} - \bar{L}_{d,\text{ref}}$), representing a cross-dataset adaptation in the Diebold--Mariano spirit rather than a single-series HAC temporal test, with Benjamini--Hochberg FDR computed across the $m=17$ non-reference Track~A methods and $m=12$ non-reference Track~B methods. Because baseline-relative $p$-values and MCS membership do not establish pairwise superiority among leaders, we explicitly report paired head-to-head bootstrap CIs between top-ranked models.
+
+\textbf{CRPS \& Marginal vs. Trajectory Coverage:} On Track~B, quantile-emitting methods (\texttt{ConformalAuto*} and \texttt{CSP*}) are queried at central levels $\alpha\in\{0.02, 0.05, 0.10, 0.20, 0.50\}$ plus median, monotonically sorted, and inverted onto a 200-point uniform probability grid $u_k=(k+0.5)/200$ to match the 200-sample empirical CRPS scoring used for sample-emitting \texttt{CEP\_C4\_d92c2fa} and \texttt{Laplace 0.17.0}. All reported \texttt{cov95} values denote \emph{marginal} per-lead empirical 95\% coverage, not simultaneous $H$-step trajectory coverage.
+
+\textbf{Exact Classical Baseline Configurations:} All eight Track~A classical conformal baselines (\texttt{SplitConformal}, \texttt{WeightedConformal}, \texttt{RollingOriginCP}, \texttt{BCACI\_clip}, \texttt{RCI}, \texttt{EnbPI\_Ridge}, \texttt{AgACI\_EnbPI}, \texttt{DtACI}) wrap \texttt{Ridge(alpha=1.0)} on the lag matrix $X_L$ (\texttt{random\_state=42}), updated in batches of 10. Specifically, \texttt{SplitConformal} uses linear-interpolated empirical finite-sample quantiles of absolute \texttt{Ridge} residuals (avoiding infinite-width refusals); \texttt{BCACI\_clip} sets \texttt{clip\_inf=True} to bound degenerate infinite steps; \texttt{RollingOriginCP} is a rolling-window residual-pool baseline on \texttt{Ridge} (distinct from volatility-scaled multi-step ROCP); and \texttt{AgACI\_EnbPI} aggregates 30-bootstrap OOB \texttt{EnbPI(Ridge)} via \texttt{width\_rule="scores"}. On Track~B, \texttt{CEP\_C4\_d92c2fa} is an archived research ensemble evaluated on the exact 2,534 \texttt{Laplace 0.17.0} windows (its 242 dataset-views reconcile to 228 unique dataset names across archive tiers).
+
+\section{Track A (\texorpdfstring{$H=1$}{H=1}) Empirical Results}
+Table~\ref{tab:track_a} and Figure~\ref{fig:track_a_forest} summarize Track~A across all 336 active units and 18 methods. All six \texttt{conformalforecasting~v0.3.1} models finish with \textbf{zero faults} and $0.19$--$0.26$\,s median wall time. \texttt{ConformalAuto\allowbreak Forecast} ranks \#1 ($0.6349$, paired $t=-9.29$, BH-FDR $p=3.75\times 10^{-17}$, $\text{MCS } p=1.000$, $\text{cov95}=0.951$, $299\text{W}/37\text{L}$), followed by \texttt{ConformalAuto\allowbreak ARIMA} (\#2, $0.6404$, $\text{cov95}=0.952$) and \texttt{ConformalAuto\allowbreak ETS} (\#3, $0.6550$, $0.19$\,s, $300\text{W}/36\text{L}$). Seven methods remain statistically indistinguishable within the 95\% MCS (five \texttt{ConformalAuto*} models plus \texttt{CSP\_Ultra} and \texttt{CSP\_Plus}), while all eight classical conformal baselines and \texttt{Laplace\_skaters} are strongly rejected ($p \le 0.0015$). Crucially, paired head-to-head CIs confirm that \texttt{ConformalAuto\allowbreak Forecast} and \texttt{CSP\_Ultra} are statistically tied in accuracy (paired 7-pillar ratio $0.9581$, $[0.8729, 1.0230]$, $p=0.62$) while \texttt{ConformalAuto\allowbreak Forecast} runs $17\times$ faster ($0.26$\,s vs $4.34$\,s) with $0$ faults; against \texttt{CSP\_Plus} ($0.9258$, $[0.8882, 0.9642]$, $p=0.0136$, $200\text{W}/128\text{L}$) and \texttt{Laplace\_skaters} ($0.6931$, $[0.6136, 0.7660]$, $p=2.19\times 10^{-14}$, $258\text{W}/72\text{L}$, $35\times$ speedup), gains are statistically significant.
+
+\begin{table}[t]
+\centering
+\caption{Track~A ($H=1$, \texttt{all}, $n=336$ units, 7 equal-weight pillars, 18 methods). Stratified 10,000-draw bootstrap 95\% CIs, cross-dataset paired $t$ and BH-FDR $p$ ($m=17$) vs \texttt{SplitConformal}, and 2,000-draw MCS $p$-values.}
 \label{tab:track_a}
 \scriptsize
 \setlength{\tabcolsep}{3.4pt}
 \begin{tabular}{rlrrrrrrrrr}
 \toprule
-\# & Method & rel WIS & 95\% Boot CI & DM $t$ & BH-FDR $p$ & MCS $p$ & W/L & cov95 & Faults & Med s \\
+\# & Method & rel WIS & 95\% Boot CI & Paired $t$ & BH-FDR $p$ & MCS $p$ & W/L & cov95 & Faults & Med s \\
 \midrule
 1 & \textbf{\texttt{ConformalAutoForecast}} & \textbf{0.6349} & $[0.5715, 0.6976]$ & $-9.29$ & $3.75\text{e-}17$ & \textbf{1.0000} & 299/37 & \textbf{0.951} & 0 & \textbf{0.26} \\
 2 & \textbf{\texttt{ConformalAutoARIMA}} & \textbf{0.6404} & $[0.5756, 0.7049]$ & $-9.01$ & $1.41\text{e-}16$ & \textbf{0.7270} & 296/40 & \textbf{0.952} & 0 & \textbf{0.26} \\
@@ -107,97 +139,96 @@ Table~\ref{tab:track_a} and Figure~\ref{fig:track_a_forest} summarize Track~A ac
 \end{tabular}
 
 \vspace{2pt}
-\parbox{0.96\linewidth}{\scriptsize *Single \texttt{v1.0.1} fault (\texttt{p12\_\_arrow\_\_project\_tycho}) resolved by \texttt{CSP\_Ultra v1.1.0} positivity guard (rel WIS $0.3499$, 0 faults; \texttt{sealed\_lockbox} improves $0.6871 \to 0.6424$).}
+\parbox{0.96\linewidth}{\scriptsize *Single \texttt{v1.0.1} fault (\texttt{p12\_\_arrow\_\_project\_tycho}) resolved in post-\texttt{v1} \texttt{CSP\_Ultra v1.1.0} (rel WIS $0.3499$, 0 faults; reused lockbox $0.6871 \to 0.6424$).}
 \end{table}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.92\linewidth]{figures/fig1_track_a_forest.pdf}
+  \includegraphics[width=0.90\linewidth]{figures/fig1_track_a_forest.pdf}
   \caption{Track~A ($H=1$, $n=336$ units, 18 methods) equal-weight 7-pillar geometric mean relative WIS with 95\% stratified bootstrap CIs. Five \texttt{ConformalAuto*} models plus \texttt{CSP\_Ultra} and \texttt{CSP\_Plus} form the 95\% Model Confidence Set.}
   \label{fig:track_a_forest}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.94\linewidth]{figures/fig2_pillar_heatmap.pdf}
+  \includegraphics[width=0.92\linewidth]{figures/fig2_pillar_heatmap.pdf}
   \caption{Track~A ($H=1$, $n=336$) domain-pillar disaggregation across all seven equal-weight pillars. Bold entries mark the best method per pillar: \texttt{ConformalAuto*} wins 6 of 7 pillars (\texttt{ConformalAutoETS} wins P5/P6/P7; \texttt{ConformalAutoForecast} wins P3/P4; \texttt{ConformalAutoARIMA} wins P2), while \texttt{CSP\_Ultra} wins P1 (Energy/Grid/Weather).}
   \label{fig:pillar_heatmap}
 \end{figure}
 
-\textbf{Sealed-Lockbox Generalization \& Fault Audit (\texttt{project\_tycho}):} On \texttt{sealed\_\allowbreak lockbox} ($n=128$, zero canonical overlap with development splits), \texttt{Conformal\allowbreak Auto*} sweeps \#1--\#5 with zero faults: \texttt{ConformalAuto\allowbreak Forecast} ($0.6156$, $\text{cov95}=0.949$, $0.24$\,s), \texttt{ConformalAuto\allowbreak ARIMA} ($0.6265$, $\text{cov95}=0.949$), \texttt{ConformalAuto\allowbreak ETS} ($0.6368$, $0.19$\,s), \texttt{ConformalAuto\allowbreak Theta} ($0.6403$), and \texttt{ConformalAuto\allowbreak MFLES} ($0.6430$). All five outperform \texttt{CSP\_\allowbreak Plus} ($0.6667$) and \texttt{CSP\_\allowbreak Ultra~v1.0.1} ($0.6871$, $1$ fault), and the top three also beat \texttt{CSP\_\allowbreak Ultra~v1.1.0} ($0.6424$) after the \texttt{v1.1.0} positivity guard eliminates \texttt{CSP\_\allowbreak Ultra~v1.0.1}'s sole \texttt{p12\_\_arrow\_\_\allowbreak project\_tycho} crash ($\text{rel\_wis}=0.3499$, $\text{cov95}=0.964$, $0$ faults). Figure~\ref{fig:lockbox_gen} confirms strong zero-leak generalization across all 18 methods ($r=0.972$ between \texttt{dev\_\allowbreak confirm} and \texttt{sealed\_\allowbreak lockbox}).
+\textbf{Lockbox Ordering, Fault Audit \& Penalty-Cap Sensitivity:} On \texttt{sealed\_\allowbreak lockbox} ($n=128$), against the \emph{frozen \texttt{v1} baselines}, \texttt{Conformal\allowbreak Auto*} sweeps \#1--\#5 with zero faults: \texttt{ConformalAuto\allowbreak Forecast} ($0.6156$, $\text{cov95}=0.949$, $0.24$\,s), \texttt{ConformalAuto\allowbreak ARIMA} ($0.6265$, $\text{cov95}=0.949$), \texttt{ConformalAuto\allowbreak ETS} ($0.6368$, $0.19$\,s), \texttt{ConformalAuto\allowbreak Theta} ($0.6403$), and \texttt{ConformalAuto\allowbreak MFLES} ($0.6430$), ahead of \texttt{CSP\_\allowbreak Plus} ($0.6667$) and \texttt{CSP\_\allowbreak Ultra~v1.0.1} ($0.6871$, $1$ fault). In the \emph{updated comparison} including post-\texttt{v1} \texttt{CSP\_\allowbreak Ultra~v1.1.0} ($0.6424$, after fixing its sole \texttt{project\_tycho} positivity guard), \texttt{Conformal\allowbreak Auto*} holds \#1--\#4, followed by \texttt{CSP\_\allowbreak Ultra~v1.1.0} (\#5, $0.6424$) and \texttt{ConformalAuto\allowbreak MFLES} (\#6, $0.6430$). Rankings are also insensitive to the failure-penalty cap: lowering the cap from $100\times$ to $10\times$ leaves \texttt{ConformalAuto\allowbreak Forecast} ($0.6349$) and \texttt{ConformalAuto\allowbreak ARIMA} ($0.6404$) invariant at \#1--\#2, ahead of \texttt{ConformalAuto\allowbreak ETS} ($0.6523$) and \texttt{CSP\_\allowbreak Ultra} ($0.6524$). Figure~\ref{fig:lockbox_gen} confirms high cross-split stability across all 18 methods ($r=0.972$).
 
-\section{Track B (\texorpdfstring{$H>1$}{H>1}) Multi-Step Results \& Dual-Horizon Diagnostics}
-Table~\ref{tab:track_b} and Figure~\ref{fig:dual_pareto} show Track~B across all 242 datasets (2,534 matched \texttt{Laplace 0.17.0} windows) and the one-shot \texttt{sealed\_lockbox} partition (88 datasets / 847 windows) across all 13 methods. \texttt{CEP\_C4\_d92c2fa} retains \#1 overall ($\text{rel CRPS}=0.5965$, $\text{rel MSIS}=0.5845$, $72.9\%$ win rate, $\text{cov95}=0.918$, $0.096$\,s, $\text{MCS } p=1.000$). Among open-source models, four \texttt{conformalforecasting~v0.3.1} engines sweep \#2--\#5 overall (all retained in the 95\% MCS at $p=0.1080$ with zero faults across all 2,534 windows): \texttt{ConformalAuto\allowbreak ETS} ($0.6483$ CRPS, $\text{cov95}=0.930$), \texttt{ConformalAuto\allowbreak ARIMA} ($0.6617$ CRPS, $0.6475$ MSIS, $0.032$\,s --- $81\times$ faster than \texttt{Laplace 0.17.0}), \texttt{ConformalAuto\allowbreak Forecast} ($0.6693$ CRPS, $0.6266$ MSIS --- \#1 open-source MSIS), and \texttt{ConformalAuto\allowbreak TBATS} ($0.6719$ CRPS, $0.6272$ MSIS, $0.040$\,s; \#1 overall \texttt{sealed\_lockbox} MSIS at $0.5379$, ahead of \texttt{CEP\_C4\_d92c2fa} at $0.5490$). Combining Track~A and Track~B into the equal-weight dual-horizon skill score $\frac{1}{2}(1-\text{rel WIS}) + \frac{1}{2}(1-\text{rel CRPS})$, \texttt{ConformalAuto\allowbreak ARIMA} ($0.3490$), \texttt{ConformalAuto\allowbreak ETS} ($0.3484$), and \texttt{ConformalAuto\allowbreak Forecast} ($0.3479$) lead all open-source forecasters, ahead of \texttt{CSP\_Ultra} ($0.3249$ using \texttt{v1.1.0} Track~B).
+\section{Track B (\texorpdfstring{$H>1$}{H>1}) Multi-Step Results \& Regime Diagnostics}
+Table~\ref{tab:track_b} and Figure~\ref{fig:dual_pareto} report Track~B across all 242 matched views (228 unique datasets, 2,534 \texttt{Laplace 0.17.0} windows) and the \texttt{sealed\_lockbox} partition (88 views / 847 windows) across all 13 methods, now including exact cross-dataset paired $t$ and BH-FDR $p$-values ($m=12$). \texttt{CEP\_C4\_d92c2fa} ranks \#1 overall ($\text{rel CRPS}=0.5965$, $\text{rel MSIS}=0.5845$, paired $t=-9.59$, BH-FDR $p=1.57\times 10^{-17}$, $\text{MCS } p=1.000$, $72.9\%$ win rate, $0.096$\,s). Four \texttt{conformal\allowbreak forecasting~v0.3.1} models sweep \#2--\#5 overall (\#1--\#4 open-source, all inside the 95\% MCS at $p=0.1080$ with zero faults): \texttt{ConformalAuto\allowbreak ETS} ($0.6483$ CRPS, $\text{cov95}=0.930$), \texttt{ConformalAuto\allowbreak ARIMA} ($0.6617$ CRPS, $0.6475$ MSIS, $0.032$\,s --- $81\times$ faster than \texttt{Laplace 0.17.0}), \texttt{ConformalAuto\allowbreak Forecast} ($0.6693$ CRPS, $0.6266$ MSIS), and \texttt{ConformalAuto\allowbreak TBATS} ($0.6719$ CRPS, $0.6272$ MSIS; \#1 lockbox MSIS at $0.5379$).
 
-Crucially, Track~B also reveals why naive recursive 1-step point feedback (\texttt{CSP\_Plus}/\texttt{CSP\_Ultra v1.0.1}) collapses multi-step coverage ($\text{cov95}=0.622$--$0.678$, $\text{MSIS}>1.03$): feeding predicted points back into \texttt{update()} injects zero pseudo-residuals, shrinking EWMA volatility scale and signaling false coverage to ACI. Replacing recursive rollouts with direct $k$-step volatility-normalized conformal residual pools (\texttt{CSP~v1.1.0}) lifts one-shot \texttt{sealed\_lockbox} 95\% coverage by $+26.2$ pp ($0.667 \to 0.929$), cuts MSIS by $-40.4\%$ ($0.986 \to 0.588$), improves CRPS ($0.659 \to 0.639$), and boosts win rate vs \texttt{Laplace 0.17.0} from $53.8\%$ to $65.4\%$ with $0$ faults.
+\textbf{Aggregation Weighting Sensitivity \& Protocol Caveat:} Because Track~B lacks \texttt{P6} BOOM views (spanning 6 of 7 pillars), Table~\ref{tab:track_b} reports dataset-equal weighting as primary and we verify 6-pillar equal-weight sensitivity directly: \texttt{CEP\_C4\_d92c2fa} ($0.5629$), \texttt{ConformalAuto\allowbreak ETS} ($0.5909$), \texttt{ConformalAuto\allowbreak TBATS} ($0.6036$), \texttt{ConformalAuto\allowbreak Forecast} ($0.6089$), and \texttt{ConformalAuto\allowbreak ARIMA} ($0.6182$) widen their lead over \texttt{CSP\_Ultra~v1.1.0} ($0.6414$) and \texttt{CSP\_Plus~v1.1.0} ($0.6447$). Note that Track~A and Track~B differ in corpus, reference baseline, scoring rule, and batch vs. online protocol; rank differences across tracks therefore demonstrate \emph{protocol-and-horizon regime sensitivity} rather than isolating lead length as the sole causal factor. Likewise, while \texttt{CSP~v1.0.1} $\to$ \texttt{v1.1.0} delivers a substantial multi-step coverage recovery ($0.622 \to 0.896$ overall; $0.667 \to 0.929$ on reused lockbox; $-40.4\%$ lockbox MSIS), several Track~B leaders remain below nominal $0.95$ marginal coverage, and \texttt{v1.1.0} simultaneously removes recursive pseudo-updates and introduces direct volatility-scaled pools.
 
 \begin{table}[t]
 \centering
-\caption{Track~B ($H>1$ multi-step matched windows vs \texttt{Laplace 0.17.0}, 13 methods): full 10,000-draw cluster bootstrap CIs, rel MSIS, 2,000-draw MCS $p$-values, win rates, empirical 95\% coverage, and median wall time per window (0 faults across all 13 methods).}
+\caption{Track~B ($H>1$ multi-step matched windows vs \texttt{Laplace 0.17.0}, 13 methods, 0 faults across all methods): 10,000-draw dataset-cluster bootstrap CIs, rel MSIS, cross-dataset paired $t$ and BH-FDR $p$ ($m=12$), 2,000-draw MCS $p$, win \%, marginal \texttt{cov95}, and median wall time per window.}
 \label{tab:track_b}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{llrrrrrrr}
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrrrr}
 \toprule
-Split & Method & rel CRPS & 95\% Cluster CI & rel MSIS & MCS $p$ & Win \% & cov95 & Med s \\
+Split & Method & rel CRPS & 95\% Cluster CI & rel MSIS & Paired $t$ & BH-FDR $p$ & MCS $p$ & Win \% & cov95 & Med s \\
 \midrule
-\texttt{all} & \textbf{\texttt{CEP\_C4\_d92c2fa}} & \textbf{0.5965} & $[0.5338, 0.6621]$ & \textbf{0.5845} & \textbf{1.0000} & \textbf{72.9\%} & 0.918 & 0.096 \\
-(242 ds, & \textbf{\texttt{ConformalAutoETS}} & \textbf{0.6483} & $[0.5811, 0.7192]$ & 0.7086 & \textbf{0.1080} & \textbf{66.6\%} & \textbf{0.930} & 0.278 \\
-2,534 win) & \textbf{\texttt{ConformalAutoARIMA}} & \textbf{0.6617} & $[0.5906, 0.7360]$ & 0.6475 & \textbf{0.1080} & 65.9\% & 0.896 & \textbf{0.032} \\
- & \textbf{\texttt{ConformalAutoForecast}} & \textbf{0.6693} & $[0.6044, 0.7381]$ & \textbf{0.6266} & \textbf{0.1080} & 66.3\% & 0.908 & 0.133 \\
- & \textbf{\texttt{ConformalAutoTBATS}} & \textbf{0.6719} & $[0.6065, 0.7408]$ & 0.6272 & \textbf{0.1080} & 63.5\% & 0.886 & \textbf{0.040} \\
- & \textbf{\texttt{CSP\_Ultra v1.1.0} (Direct)} & \textbf{0.6875} & $[0.6231, 0.7557]$ & 0.6721 & \textbf{0.1080} & 64.0\% & 0.896 & 0.290 \\
- & \textbf{\texttt{CSP\_Plus v1.1.0} (Direct)} & \textbf{0.6909} & $[0.6263, 0.7593]$ & 0.6757 & \textbf{0.0680} & 62.8\% & 0.896 & 0.260 \\
- & \texttt{ConformalAutoTheta} & 0.7090 & $[0.6402, 0.7817]$ & 0.6553 & 0.0445 & 62.8\% & 0.891 & \textbf{0.030} \\
- & \texttt{CSP\_Ultra v1.0.1} (Rec.) & 0.7091 & $[0.6282, 0.7978]$ & 1.1250 & 0.0660 & 54.8\% & 0.622 & 0.204 \\
- & \texttt{CSP\_Plus v1.0.1} (Rec.) & 0.7216 & $[0.6428, 0.8060]$ & 1.0322 & 0.0445 & 54.4\% & 0.678 & 0.126 \\
- & \texttt{CSP} (native direct) & 0.7333 & $[0.6583, 0.8114]$ & 0.7390 & 0.0445 & 56.7\% & 0.876 & \textbf{0.030} \\
- & \texttt{ConformalAutoMFLES} & 0.7381 & $[0.6634, 0.8190]$ & 0.7485 & 0.0100 & 56.0\% & 0.870 & 0.047 \\
- & \texttt{Laplace\_0.17.0} & 1.0000 & $[1.0000, 1.0000]$ & 1.0000 & 0.0000 & --- & 0.956 & 2.591 \\
+\texttt{all} & \textbf{\texttt{CEP\_C4\_d92c2fa}} & \textbf{0.5965} & $[0.5338, 0.6621]$ & \textbf{0.5845} & $-9.59$ & $1.57\text{e-}17$ & \textbf{1.0000} & \textbf{72.9\%} & 0.918 & 0.096 \\
+(242 views, & \textbf{\texttt{ConformalAutoETS}} & \textbf{0.6483} & $[0.5811, 0.7192]$ & 0.7086 & $-7.98$ & $3.75\text{e-}13$ & \textbf{0.1080} & \textbf{66.6\%} & \textbf{0.930} & 0.278 \\
+228 ds, & \textbf{\texttt{ConformalAutoARIMA}} & \textbf{0.6617} & $[0.5906, 0.7360]$ & 0.6475 & $-7.35$ & $5.71\text{e-}12$ & \textbf{0.1080} & 65.9\% & 0.896 & \textbf{0.032} \\
+2,534 win) & \textbf{\texttt{ConformalAutoForecast}} & \textbf{0.6693} & $[0.6044, 0.7381]$ & \textbf{0.6266} & $-7.87$ & $5.35\text{e-}13$ & \textbf{0.1080} & 66.3\% & 0.908 & 0.133 \\
+ & \textbf{\texttt{ConformalAutoTBATS}} & \textbf{0.6719} & $[0.6065, 0.7408]$ & 0.6272 & $-7.72$ & $9.91\text{e-}13$ & \textbf{0.1080} & 63.5\% & 0.886 & \textbf{0.040} \\
+ & \textbf{\texttt{CSP\_Ultra v1.1.0} (Dir.)} & \textbf{0.6875} & $[0.6231, 0.7557]$ & 0.6721 & $-7.54$ & $2.53\text{e-}12$ & \textbf{0.1080} & 64.0\% & 0.896 & 0.290 \\
+ & \textbf{\texttt{CSP\_Plus v1.1.0} (Dir.)} & \textbf{0.6909} & $[0.6263, 0.7593]$ & 0.6757 & $-7.44$ & $3.80\text{e-}12$ & \textbf{0.0680} & 62.8\% & 0.896 & 0.260 \\
+ & \texttt{ConformalAutoTheta} & 0.7090 & $[0.6402, 0.7817]$ & 0.6553 & $-6.71$ & $2.25\text{e-}10$ & 0.0445 & 62.8\% & 0.891 & \textbf{0.030} \\
+ & \texttt{CSP\_Ultra v1.0.1} (Rec.) & 0.7091 & $[0.6282, 0.7978]$ & 1.1250 & $-5.59$ & $6.49\text{e-}08$ & 0.0660 & 54.8\% & 0.622 & 0.204 \\
+ & \texttt{CSP\_Plus v1.0.1} (Rec.) & 0.7216 & $[0.6428, 0.8060]$ & 1.0322 & $-5.60$ & $6.49\text{e-}08$ & 0.0445 & 54.4\% & 0.678 & 0.126 \\
+ & \texttt{CSP} (native direct) & 0.7333 & $[0.6583, 0.8114]$ & 0.7390 & $-5.85$ & $2.24\text{e-}08$ & 0.0445 & 56.7\% & 0.876 & \textbf{0.030} \\
+ & \texttt{ConformalAutoMFLES} & 0.7381 & $[0.6634, 0.8190]$ & 0.7485 & $-5.64$ & $6.28\text{e-}08$ & 0.0100 & 56.0\% & 0.870 & 0.047 \\
+ & \texttt{Laplace\_0.17.0} & 1.0000 & $[1.0000, 1.0000]$ & 1.0000 & $0.00$ & $1.00\text{e+}00$ & 0.0000 & --- & 0.956 & 2.591 \\
 \midrule
-\texttt{sealed\_} & \textbf{\texttt{CEP\_C4\_d92c2fa}} & \textbf{0.5462} & $[0.4441, 0.6542]$ & 0.5490 & \textbf{1.0000} & \textbf{76.6\%} & 0.935 & 0.109 \\
-\texttt{lockbox} & \textbf{\texttt{ConformalAutoTBATS}} & \textbf{0.6036} & $[0.5039, 0.7078]$ & \textbf{0.5379} & \textbf{0.2125} & 69.2\% & 0.923 & \textbf{0.036} \\
-(88 ds, & \textbf{\texttt{ConformalAutoETS}} & \textbf{0.6055} & $[0.5016, 0.7168]$ & 0.6409 & \textbf{0.2125} & 63.3\% & \textbf{0.952} & 0.306 \\
-847 win) & \textbf{\texttt{ConformalAutoForecast}} & \textbf{0.6123} & $[0.5099, 0.7175]$ & 0.5551 & \textbf{0.2125} & \textbf{70.6\%} & 0.937 & 0.131 \\
- & \textbf{\texttt{ConformalAutoARIMA}} & \textbf{0.6272} & $[0.5098, 0.7536]$ & 0.5822 & \textbf{0.2125} & 66.7\% & 0.921 & \textbf{0.024} \\
- & \textbf{\texttt{CSP\_Ultra v1.1.0} (Direct)} & \textbf{0.6386} & $[0.5290, 0.7546]$ & 0.5877 & \textbf{0.2125} & 65.4\% & 0.929 & 0.267 \\
- & \textbf{\texttt{CSP\_Plus v1.1.0} (Direct)} & \textbf{0.6425} & $[0.5326, 0.7592]$ & 0.5920 & \textbf{0.2125} & 63.5\% & 0.928 & 0.214 \\
- & \texttt{ConformalAutoTheta} & 0.6518 & $[0.5460, 0.7603]$ & 0.5854 & 0.2125 & 66.3\% & 0.922 & \textbf{0.020} \\
- & \texttt{CSP\_Ultra v1.0.1} (Rec.) & 0.6593 & $[0.5375, 0.7881]$ & 0.9857 & 0.2125 & 53.8\% & 0.667 & 0.143 \\
- & \texttt{ConformalAutoMFLES} & 0.6642 & $[0.5517, 0.7857]$ & 0.6465 & 0.1810 & 59.7\% & 0.913 & 0.043 \\
- & \texttt{CSP} (native direct) & 0.6649 & $[0.5417, 0.7934]$ & 0.6730 & 0.2125 & 57.1\% & 0.907 & \textbf{0.026} \\
- & \texttt{CSP\_Plus v1.0.1} (Rec.) & 0.6755 & $[0.5493, 0.8093]$ & 0.9107 & 0.1810 & 50.3\% & 0.715 & 0.092 \\
- & \texttt{Laplace\_0.17.0} & 1.0000 & $[1.0000, 1.0000]$ & 1.0000 & 0.0000 & --- & 0.958 & 2.543 \\
+\texttt{sealed\_} & \textbf{\texttt{CEP\_C4\_d92c2fa}} & \textbf{0.5462} & $[0.4441, 0.6542]$ & 0.5490 & $-6.07$ & $4.25\text{e-}07$ & \textbf{1.0000} & \textbf{76.6\%} & 0.935 & 0.109 \\
+\texttt{lockbox} & \textbf{\texttt{ConformalAutoTBATS}} & \textbf{0.6036} & $[0.5039, 0.7078]$ & \textbf{0.5379} & $-5.79$ & $7.24\text{e-}07$ & \textbf{0.2125} & 69.2\% & 0.923 & \textbf{0.036} \\
+(88 views, & \textbf{\texttt{ConformalAutoETS}} & \textbf{0.6055} & $[0.5016, 0.7168]$ & 0.6409 & $-5.45$ & $1.53\text{e-}06$ & \textbf{0.2125} & 63.3\% & \textbf{0.952} & 0.306 \\
+847 win) & \textbf{\texttt{ConformalAutoForecast}} & \textbf{0.6123} & $[0.5099, 0.7175]$ & 0.5551 & $-5.59$ & $1.11\text{e-}06$ & \textbf{0.2125} & \textbf{70.6\%} & 0.937 & 0.131 \\
+ & \textbf{\texttt{ConformalAutoARIMA}} & \textbf{0.6272} & $[0.5098, 0.7536]$ & 0.5822 & $-4.63$ & $2.03\text{e-}05$ & \textbf{0.2125} & 66.7\% & 0.921 & \textbf{0.024} \\
+ & \textbf{\texttt{CSP\_Ultra v1.1.0} (Dir.)} & \textbf{0.6386} & $[0.5290, 0.7546]$ & 0.5877 & $-4.88$ & $1.05\text{e-}05$ & \textbf{0.2125} & 65.4\% & 0.929 & 0.267 \\
+ & \textbf{\texttt{CSP\_Plus v1.1.0} (Dir.)} & \textbf{0.6425} & $[0.5326, 0.7592]$ & 0.5920 & $-4.82$ & $1.13\text{e-}05$ & \textbf{0.2125} & 63.5\% & 0.928 & 0.214 \\
+ & \texttt{ConformalAutoTheta} & 0.6518 & $[0.5460, 0.7603]$ & 0.5854 & $-5.01$ & $7.30\text{e-}06$ & 0.2125 & 66.3\% & 0.922 & \textbf{0.020} \\
+ & \texttt{CSP\_Ultra v1.0.1} (Rec.) & 0.6593 & $[0.5375, 0.7881]$ & 0.9857 & $-4.22$ & $7.66\text{e-}05$ & 0.2125 & 53.8\% & 0.667 & 0.143 \\
+ & \texttt{ConformalAutoMFLES} & 0.6642 & $[0.5517, 0.7857]$ & 0.6465 & $-4.48$ & $3.28\text{e-}05$ & 0.1810 & 59.7\% & 0.913 & 0.043 \\
+ & \texttt{CSP} (native direct) & 0.6649 & $[0.5417, 0.7934]$ & 0.6730 & $-4.11$ & $1.05\text{e-}04$ & 0.2125 & 57.1\% & 0.907 & \textbf{0.026} \\
+ & \texttt{CSP\_Plus v1.0.1} (Rec.) & 0.6755 & $[0.5493, 0.8093]$ & 0.9107 & $-3.93$ & $1.82\text{e-}04$ & 0.1810 & 50.3\% & 0.715 & 0.092 \\
+ & \texttt{Laplace\_0.17.0} & 1.0000 & $[1.0000, 1.0000]$ & 1.0000 & $0.00$ & $1.00\text{e+}00$ & 0.0000 & --- & 0.958 & 2.543 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.98\linewidth]{figures/fig3_dual_horizon_pareto.pdf}
-  \caption{\textbf{Dual-Horizon Pareto \& Calibration Diagnostic.} (a) Track~A ($H=1$, 18 methods) speed-vs-accuracy Pareto frontier: \texttt{ConformalAutoForecast} ($0.6349$, $0.26$\,s), \texttt{ConformalAutoARIMA} ($0.6404$, $0.26$\,s), and \texttt{ConformalAutoETS} ($0.6550$, $0.19$\,s) dominate the fast/sharp quadrant. (b) Track~B ($H>1$, 242 datasets, 13 methods): \texttt{CEP\_C4\_d92c2fa} anchors the overall optimum, \texttt{ConformalAutoETS}/\texttt{ARIMA}/\texttt{Forecast}/\texttt{TBATS} sweep \#1--\#4 open-source inside the 95\% MCS, and the dashed arrow highlights \texttt{CSP~v1.1.0}'s direct $k$-step recovery from recursive coverage collapse ($0.622 \to 0.896$ overall; $0.667 \to 0.929$ lockbox).}
+  \caption{\textbf{Dual-Horizon Pareto \& Calibration Diagnostic.} (a) Track~A ($H=1$, 18 methods): \texttt{ConformalAutoForecast} ($0.6349$, $0.26$\,s), \texttt{ConformalAutoARIMA} ($0.6404$, $0.26$\,s), and \texttt{ConformalAutoETS} ($0.6550$, $0.19$\,s) anchor the fast/sharp quadrant. (b) Track~B ($H>1$, 242 views, 13 methods): \texttt{CEP\_C4\_d92c2fa} anchors the overall optimum, \texttt{ConformalAutoETS}/\texttt{ARIMA}/\texttt{Forecast}/\texttt{TBATS} lead all open-source models inside the 95\% MCS, and the dashed arrow highlights \texttt{CSP~v1.1.0}'s direct $k$-step coverage recovery ($0.622 \to 0.896$ overall; $0.667 \to 0.929$ lockbox).}
   \label{fig:dual_pareto}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.62\linewidth]{figures/fig4_lockbox_vs_dev.pdf}
-  \caption{Zero-leak generalization across deterministic SHA-256 canonical-base splits (\texttt{dev\_confirm} vs \texttt{sealed\_lockbox}) across all 18 Track~A methods ($r=0.972$), confirming strong cross-split stability without canonical overlap.}
+  \includegraphics[width=0.60\linewidth]{figures/fig4_lockbox_vs_dev.pdf}
+  \caption{Cross-split generalization across deterministic SHA-256 canonical-base splits (\texttt{dev\_confirm} vs \texttt{sealed\_lockbox}) across all 18 Track~A methods ($r=0.972$).}
   \label{fig:lockbox_gen}
 \end{figure}
 
-\section{Conclusions \& Reproducibility}
-\texttt{UCFB v1.1} preserves the cryptographically frozen \texttt{v1} splits and scoring harness unchanged while expanding coverage to 18 Track~A and 13 Track~B methods. Open-source packages \texttt{conformal\allowbreak forecasting} (\href{https://github.com/valeman/conformalforecasting}{\texttt{github.com/\allowbreak valeman/\allowbreak conformalforecasting}}), \texttt{ConformalAutoARIMA} (\href{https://github.com/valeman/ConformalAutoARIMA}{\texttt{github.com/\allowbreak valeman/\allowbreak ConformalAutoARIMA}}), \texttt{csp-forecaster~v1.1.0} (\href{https://github.com/valeman/csp-forecaster}{\texttt{github.com/\allowbreak valeman/\allowbreak csp-forecaster}}), and \texttt{pyconformal~v0.2.0} (\href{https://github.com/valeman/pyconformal}{\texttt{github.com/\allowbreak valeman/\allowbreak pyconformal}}) ship the verified conformal statistical and seasonal-pool forecasters on PyPI. All formal JSON tables, figure generators, and interactive leaderboards are archived at \url{https://conformalbenchmark.org} and \href{https://github.com/valeman/ucfb}{\texttt{github.com/valeman/ucfb}}.
+\section{Limitations, Scope \& Roadmap for UCFB~v2}
+While \texttt{UCFB v1.1} establishes that fast causal statistical conformal forecasters are highly competitive across both online and multi-step deployment protocols, four controlled extensions are prioritized for \texttt{UCFB v2} (while keeping \texttt{UCFB v1} frozen for permanent comparability): (1) \emph{Controlled same-origin horizon ablations} evaluating identical series, histories, reference baseline, and CRPS/WIS scoring at lead 1 and multi-step leads $h\in\{1,\dots,H\}$ to isolate horizon effects cleanly; (2) \emph{Single-factor CSP ablations} separating pseudo-update removal, unscaled direct residual pools, and volatility-normalized direct pools; (3) \emph{Fixed-point-forecaster calibrator benchmarks} holding the point model fixed to decouple point-forecast gains from calibration gains alongside seasonal-naive conformal, MSCP, and AcMCP comparators; and (4) \emph{Lead-resolved coverage/width diagnostics} plus contamination-audited foundation-model comparisons.
+
+Open-source packages \texttt{conformal\allowbreak forecasting} (\href{https://github.com/valeman/conformalforecasting}{\texttt{github.com/\allowbreak valeman/\allowbreak conformalforecasting}}), \texttt{ConformalAutoARIMA} (\href{https://github.com/valeman/ConformalAutoARIMA}{\texttt{github.com/\allowbreak valeman/\allowbreak ConformalAutoARIMA}}), \texttt{csp-forecaster~v1.1.0} (\href{https://github.com/valeman/csp-forecaster}{\texttt{github.com/\allowbreak valeman/\allowbreak csp-forecaster}}), and \texttt{pyconformal} (\href{https://github.com/valeman/pyconformal}{\texttt{github.com/\allowbreak valeman/\allowbreak pyconformal}}) ship the evaluated conformal statistical and seasonal-pool forecasters. All formal JSON tables, figure scripts, and interactive leaderboards are archived at \url{https://conformalbenchmark.org} and \href{https://github.com/valeman/ucfb}{\texttt{github.com/valeman/ucfb}}.
 
 \section*{References}
 \small
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item Benjamini, Y., \& Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. \emph{JRSS-B}, 57(1), 289--300.
-  \item Bracher, J., Ray, E.~L., Gneiting, T., \& Reich, N.~G. (2021). Evaluating epidemic forecasts in an interval format. \emph{PLoS Computational Biology}, 17(2), e1008618.
-  \item Diebold, F.~X., \& Mariano, R.~S. (1995). Comparing predictive accuracy. \emph{Journal of Business \& Economic Statistics}, 13(3), 253--263.
   \item Gibbs, I., \& Cand\`es, E. (2021). Adaptive conformal inference under distribution shift. \emph{NeurIPS 2021}.
   \item Gibbs, I., \& Cand\`es, E. (2024). Conformal inference for online prediction with arbitrary distribution shifts. \emph{JMLR}, 25(162), 1--36.
-  \item Gneiting, T., \& Raftery, A.~E. (2007). Strictly proper scoring rules, prediction, and estimation. \emph{JASA}, 102(477), 359--378.
   \item Hansen, P.~R., Lunde, A., \& Nason, J.~M. (2011). The model confidence set. \emph{Econometrica}, 79(2), 453--497.
   \item Xu, C., \& Xie, Y. (2021). Conformal prediction interval for dynamic time-series (EnbPI). \emph{ICML 2021}.
   \item Zaffran, M., F\'eron, O., Goude, Y., Josse, J., \& Dieuleveut, A. (2022). Adaptive conformal predictions for time series (AgACI). \emph{ICML 2022}.
