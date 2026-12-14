@@ -68,7 +68,7 @@ def main():
             col = "#0f766e"  # emerald for CSP MCS leaders
         elif is_cf:
             col = "#0369a1"
-        elif m.startswith("CSP") and m != "CSP_Legacy":
+        elif m.startswith("CSP"):
             col = "#2563eb"
         elif val > 1.0:
             col = "#b91c1c"
@@ -85,8 +85,8 @@ def main():
     ax.set_yticks(y_pos)
     ax.set_yticklabels([r["method"] for r in ta_all], fontsize=8.3)
     ax.set_xlabel("Equal-Weight 7-Pillar Geometric Mean Relative WIS (Lower Is Better)")
-    ax.set_title("Track A (H = 1, n = 336 Units, 19 Methods): Relative WIS with 95% Stratified Bootstrap CIs")
-    ax.set_xlim(0.48, 1.74)
+    ax.set_title("Track A (H = 1, n = 336 Units, 18 Methods): Relative WIS with 95% Stratified Bootstrap CIs")
+    ax.set_xlim(0.50, 1.16)
     ax.grid(axis="x", alpha=0.25)
     fig.savefig(FIG_DIR / "fig1_track_a_forest.pdf")
     fig.savefig(FIG_DIR / "fig1_track_a_forest.png", dpi=220)
@@ -137,8 +137,6 @@ def main():
     }
     for r in ta_all:
         m = r["method"]
-        if m == "CSP_Legacy":
-            continue
         x = max(r["med_wall_s"], 0.04)
         y = r["rel_wis_7p"]
         in_mcs = r["mcs_p"] >= 0.05
@@ -198,7 +196,7 @@ def main():
     ax2.set_ylim(0.54, 1.05)
     ax2.set_xlabel("Empirical 95% Coverage (Target = 0.95)")
     ax2.set_ylabel("rel CRPS vs Laplace 0.17.0 (H > 1)")
-    ax2.set_title("(b) Track B (242 ds, 14 Methods): Accuracy vs Calibration")
+    ax2.set_title("(b) Track B (242 ds, 13 Methods): Accuracy vs Calibration")
     ax2.grid(True, alpha=0.25)
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig3_dual_horizon_pareto.pdf")
@@ -213,17 +211,16 @@ def main():
     ys = np.array([sl[m] for m in common])
     corr = float(np.corrcoef(xs, ys)[0, 1])
     fig, ax = plt.subplots(figsize=(5.8, 4.3))
-    ax.plot([0.55, 1.55], [0.55, 1.55], "--", color="#94a3b8", lw=1.1)
+    ax.plot([0.56, 1.04], [0.56, 1.04], "--", color="#94a3b8", lw=1.1)
     lbl4 = {
-        "ConformalAutoForecast": ( 0.018, -0.026, "left"),
-        "ConformalAutoETS":      (-0.018, -0.010, "right"),
-        "CSP_Ultra":             ( 0.000,  0.032, "center"),
-        "CSP_Plus":              ( 0.024, -0.008, "left"),
-        "CSP":                   (0.016,  0.004, "left"),
-        "BCACI_clip":            (0.016, -0.006, "left"),
-        "Laplace_skaters":       (0.016,  0.004, "left"),
-        "SplitConformal":        (0.016,  0.000, "left"),
-        "CSP_Legacy":            (-0.016, -0.010, "right"),
+        "ConformalAutoForecast": ( 0.012, -0.022, "left"),
+        "ConformalAutoETS":      (-0.012, -0.008, "right"),
+        "CSP_Ultra":             ( 0.000,  0.024, "center"),
+        "CSP_Plus":              ( 0.014, -0.008, "left"),
+        "CSP":                   ( 0.012,  0.006, "left"),
+        "BCACI_clip":            ( 0.012, -0.006, "left"),
+        "Laplace_skaters":       ( 0.012,  0.004, "left"),
+        "SplitConformal":        (-0.014,  0.014, "right"),
     }
     for m, xv, yv in zip(common, xs, ys):
         is_cf = m.startswith("ConformalAuto")
@@ -233,14 +230,16 @@ def main():
             dx, dy, ha = lbl4[m]
             short = m.replace("Conformal", "") if is_cf else m
             ax.text(xv + dx, yv + dy, short, fontsize=7.5, ha=ha, va="center")
+    ax.set_xlim(0.55, 1.06)
+    ax.set_ylim(0.55, 1.06)
     ax.set_xlabel("Dev-Confirm 7-Pillar rel WIS (n = 127)")
     ax.set_ylabel("Sealed-Lockbox 7-Pillar rel WIS (n = 128)")
-    ax.set_title(f"Zero-Leak Generalization Across SHA-256 Splits (19 Methods, r = {corr:.3f})")
+    ax.set_title(f"Zero-Leak Generalization Across SHA-256 Splits (18 Methods, r = {corr:.3f})")
     ax.grid(True, alpha=0.25)
     fig.savefig(FIG_DIR / "fig4_lockbox_vs_dev.pdf")
     fig.savefig(FIG_DIR / "fig4_lockbox_vs_dev.png", dpi=220)
     plt.close(fig)
-    print(f"GENERATED 4 UCFB v1.1 FIGURES SUCCESSFULLY (19 Track A, 14 Track B, r={corr:.3f})")
+    print(f"GENERATED 4 UCFB v1.1 FIGURES SUCCESSFULLY (18 Track A, 13 Track B, r={corr:.3f})")
 
 
 if __name__ == "__main__":

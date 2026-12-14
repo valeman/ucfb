@@ -21,7 +21,7 @@
           "cov50": 0.5316,
           "faults": 0,
           "med_wall_s": 0.2571,
-          "dm_p_fdr": 0.0001081
+          "dm_p_fdr": 0.0001024
         },
         {
           "method": "CSP_Ultra",
@@ -39,7 +39,7 @@
           "cov50": 0.5327,
           "faults": 0,
           "med_wall_s": 8.6103,
-          "dm_p_fdr": 0.0001081
+          "dm_p_fdr": 0.0001024
         },
         {
           "method": "ConformalAutoForecast",
@@ -57,7 +57,7 @@
           "cov50": 0.532,
           "faults": 0,
           "med_wall_s": 0.2567,
-          "dm_p_fdr": 0.0001081
+          "dm_p_fdr": 0.0001024
         },
         {
           "method": "ConformalAutoETS",
@@ -75,7 +75,7 @@
           "cov50": 0.5125,
           "faults": 0,
           "med_wall_s": 0.1777,
-          "dm_p_fdr": 0.0001708
+          "dm_p_fdr": 0.0001618
         },
         {
           "method": "ConformalAutoMFLES",
@@ -93,7 +93,7 @@
           "cov50": 0.5367,
           "faults": 0,
           "med_wall_s": 0.2329,
-          "dm_p_fdr": 0.0003626
+          "dm_p_fdr": 0.0003435
         },
         {
           "method": "ConformalAutoTheta",
@@ -111,7 +111,7 @@
           "cov50": 0.5304,
           "faults": 0,
           "med_wall_s": 0.2206,
-          "dm_p_fdr": 0.0003626
+          "dm_p_fdr": 0.0003435
         },
         {
           "method": "CSP_Plus",
@@ -129,7 +129,7 @@
           "cov50": 0.549,
           "faults": 0,
           "med_wall_s": 0.8502,
-          "dm_p_fdr": 0.0004795
+          "dm_p_fdr": 0.0004543
         },
         {
           "method": "ConformalAutoTBATS",
@@ -147,7 +147,7 @@
           "cov50": 0.5266,
           "faults": 0,
           "med_wall_s": 0.2174,
-          "dm_p_fdr": 0.0006579
+          "dm_p_fdr": 0.0006233
         },
         {
           "method": "CSP",
@@ -165,7 +165,7 @@
           "cov50": 0.5527,
           "faults": 0,
           "med_wall_s": 0.3228,
-          "dm_p_fdr": 0.002715
+          "dm_p_fdr": 0.002572
         },
         {
           "method": "Laplace_skaters",
@@ -183,7 +183,7 @@
           "cov50": 0.5126,
           "faults": 0,
           "med_wall_s": 8.5751,
-          "dm_p_fdr": 0.02609
+          "dm_p_fdr": 0.02471
         },
         {
           "method": "BCACI_clip",
@@ -201,7 +201,7 @@
           "cov50": 0.5282,
           "faults": 0,
           "med_wall_s": 0.5003,
-          "dm_p_fdr": 0.008253
+          "dm_p_fdr": 0.007818
         },
         {
           "method": "RCI",
@@ -219,7 +219,7 @@
           "cov50": 0.4809,
           "faults": 0,
           "med_wall_s": 0.2946,
-          "dm_p_fdr": 0.01121
+          "dm_p_fdr": 0.01062
         },
         {
           "method": "DtACI",
@@ -237,7 +237,7 @@
           "cov50": 0.4834,
           "faults": 0,
           "med_wall_s": 1.1587,
-          "dm_p_fdr": 0.0001081
+          "dm_p_fdr": 0.0001024
         },
         {
           "method": "AgACI_EnbPI",
@@ -255,7 +255,7 @@
           "cov50": 0.4821,
           "faults": 0,
           "med_wall_s": 5.7502,
-          "dm_p_fdr": 0.03293
+          "dm_p_fdr": 0.03304
         },
         {
           "method": "EnbPI_Ridge",
@@ -273,7 +273,7 @@
           "cov50": 0.4851,
           "faults": 0,
           "med_wall_s": 0.3106,
-          "dm_p_fdr": 0.02873
+          "dm_p_fdr": 0.02892
         },
         {
           "method": "RollingOriginCP",
@@ -291,7 +291,7 @@
           "cov50": 0.476,
           "faults": 0,
           "med_wall_s": 0.8362,
-          "dm_p_fdr": 0.0001081
+          "dm_p_fdr": 0.0001024
         },
         {
           "method": "WeightedConformal",
@@ -309,7 +309,7 @@
           "cov50": 0.5012,
           "faults": 0,
           "med_wall_s": 0.0852,
-          "dm_p_fdr": 0.01121
+          "dm_p_fdr": 0.01062
         },
         {
           "method": "SplitConformal",
@@ -328,24 +328,6 @@
           "faults": 0,
           "med_wall_s": 0.0856,
           "dm_p_fdr": 1.0
-        },
-        {
-          "method": "CSP_Legacy",
-          "n_units": 81,
-          "rel_wis_7p": 1.3217,
-          "ci95_lo": 1.0487,
-          "ci95_hi": 1.6599,
-          "dm_t_vs_split": 2.31,
-          "dm_p_raw": 0.023483798978485803,
-          "mcs_p": 0.0,
-          "wins_vs_split": 23,
-          "losses_vs_split": 58,
-          "cov95": 0.9261,
-          "cov90": 0.8762,
-          "cov50": 0.4945,
-          "faults": 0,
-          "med_wall_s": 0.0244,
-          "dm_p_fdr": 0.02789
         }
       ],
       "head_to_head": {
@@ -441,7 +423,7 @@
           "cov50": 0.5295,
           "faults": 0,
           "med_wall_s": 2.5999,
-          "dm_p_fdr": 1.687e-07
+          "dm_p_fdr": 1.598e-07
         },
         {
           "method": "ConformalAutoForecast",
@@ -459,7 +441,7 @@
           "cov50": 0.5292,
           "faults": 0,
           "med_wall_s": 0.2685,
-          "dm_p_fdr": 1.687e-07
+          "dm_p_fdr": 1.598e-07
         },
         {
           "method": "ConformalAutoARIMA",
@@ -477,7 +459,7 @@
           "cov50": 0.5249,
           "faults": 0,
           "med_wall_s": 0.2664,
-          "dm_p_fdr": 4.96e-07
+          "dm_p_fdr": 4.699e-07
         },
         {
           "method": "ConformalAutoETS",
@@ -495,7 +477,7 @@
           "cov50": 0.5184,
           "faults": 0,
           "med_wall_s": 0.1979,
-          "dm_p_fdr": 1.115e-05
+          "dm_p_fdr": 1.056e-05
         },
         {
           "method": "ConformalAutoMFLES",
@@ -513,7 +495,7 @@
           "cov50": 0.5317,
           "faults": 0,
           "med_wall_s": 0.2476,
-          "dm_p_fdr": 1.976e-06
+          "dm_p_fdr": 1.872e-06
         },
         {
           "method": "CSP_Plus",
@@ -531,7 +513,7 @@
           "cov50": 0.563,
           "faults": 0,
           "med_wall_s": 0.8331,
-          "dm_p_fdr": 1.323e-06
+          "dm_p_fdr": 1.254e-06
         },
         {
           "method": "ConformalAutoTheta",
@@ -549,7 +531,7 @@
           "cov50": 0.528,
           "faults": 0,
           "med_wall_s": 0.222,
-          "dm_p_fdr": 6.907e-05
+          "dm_p_fdr": 6.543e-05
         },
         {
           "method": "ConformalAutoTBATS",
@@ -567,7 +549,7 @@
           "cov50": 0.5316,
           "faults": 0,
           "med_wall_s": 0.2193,
-          "dm_p_fdr": 0.0004132
+          "dm_p_fdr": 0.0004194
         },
         {
           "method": "CSP",
@@ -585,7 +567,7 @@
           "cov50": 0.5642,
           "faults": 0,
           "med_wall_s": 0.3326,
-          "dm_p_fdr": 0.0004132
+          "dm_p_fdr": 0.0004194
         },
         {
           "method": "BCACI_clip",
@@ -603,7 +585,7 @@
           "cov50": 0.5114,
           "faults": 0,
           "med_wall_s": 0.4982,
-          "dm_p_fdr": 2.824e-05
+          "dm_p_fdr": 2.676e-05
         },
         {
           "method": "EnbPI_Ridge",
@@ -621,7 +603,7 @@
           "cov50": 0.5127,
           "faults": 0,
           "med_wall_s": 0.3177,
-          "dm_p_fdr": 0.0004132
+          "dm_p_fdr": 0.0004194
         },
         {
           "method": "RCI",
@@ -639,7 +621,7 @@
           "cov50": 0.4872,
           "faults": 0,
           "med_wall_s": 0.2128,
-          "dm_p_fdr": 4.852e-06
+          "dm_p_fdr": 4.597e-06
         },
         {
           "method": "AgACI_EnbPI",
@@ -657,7 +639,7 @@
           "cov50": 0.5029,
           "faults": 0,
           "med_wall_s": 5.2595,
-          "dm_p_fdr": 0.0007705
+          "dm_p_fdr": 0.0007786
         },
         {
           "method": "DtACI",
@@ -675,7 +657,7 @@
           "cov50": 0.4975,
           "faults": 0,
           "med_wall_s": 1.2565,
-          "dm_p_fdr": 2.377e-05
+          "dm_p_fdr": 2.252e-05
         },
         {
           "method": "RollingOriginCP",
@@ -693,7 +675,7 @@
           "cov50": 0.4832,
           "faults": 0,
           "med_wall_s": 0.905,
-          "dm_p_fdr": 9.176e-05
+          "dm_p_fdr": 8.693e-05
         },
         {
           "method": "WeightedConformal",
@@ -711,7 +693,7 @@
           "cov50": 0.5019,
           "faults": 0,
           "med_wall_s": 0.0825,
-          "dm_p_fdr": 0.009223
+          "dm_p_fdr": 0.009283
         },
         {
           "method": "Laplace_skaters",
@@ -729,7 +711,7 @@
           "cov50": 0.5532,
           "faults": 0,
           "med_wall_s": 9.7962,
-          "dm_p_fdr": 0.3431
+          "dm_p_fdr": 0.3442
         },
         {
           "method": "SplitConformal",
@@ -748,24 +730,6 @@
           "faults": 0,
           "med_wall_s": 0.0842,
           "dm_p_fdr": 1.0
-        },
-        {
-          "method": "CSP_Legacy",
-          "n_units": 127,
-          "rel_wis_7p": 1.5415,
-          "ci95_lo": 1.2627,
-          "ci95_hi": 1.913,
-          "dm_t_vs_split": 4.15,
-          "dm_p_raw": 6.167684777074519e-05,
-          "mcs_p": 0.0,
-          "wins_vs_split": 37,
-          "losses_vs_split": 90,
-          "cov95": 0.9371,
-          "cov90": 0.8884,
-          "cov50": 0.5146,
-          "faults": 0,
-          "med_wall_s": 0.0248,
-          "dm_p_fdr": 9.766e-05
         }
       ],
       "head_to_head": {
@@ -861,7 +825,7 @@
           "cov50": 0.5294,
           "faults": 0,
           "med_wall_s": 0.2428,
-          "dm_p_fdr": 1.613e-06
+          "dm_p_fdr": 1.528e-06
         },
         {
           "method": "ConformalAutoARIMA",
@@ -879,7 +843,7 @@
           "cov50": 0.5229,
           "faults": 0,
           "med_wall_s": 0.2616,
-          "dm_p_fdr": 2.081e-06
+          "dm_p_fdr": 1.971e-06
         },
         {
           "method": "ConformalAutoETS",
@@ -897,7 +861,7 @@
           "cov50": 0.5146,
           "faults": 0,
           "med_wall_s": 0.1913,
-          "dm_p_fdr": 1.613e-06
+          "dm_p_fdr": 1.528e-06
         },
         {
           "method": "ConformalAutoTheta",
@@ -915,7 +879,7 @@
           "cov50": 0.5287,
           "faults": 0,
           "med_wall_s": 0.2149,
-          "dm_p_fdr": 3.603e-06
+          "dm_p_fdr": 3.414e-06
         },
         {
           "method": "ConformalAutoMFLES",
@@ -933,7 +897,7 @@
           "cov50": 0.5322,
           "faults": 0,
           "med_wall_s": 0.2233,
-          "dm_p_fdr": 1.145e-05
+          "dm_p_fdr": 1.085e-05
         },
         {
           "method": "CSP_Plus",
@@ -951,7 +915,7 @@
           "cov50": 0.5558,
           "faults": 0,
           "med_wall_s": 0.7287,
-          "dm_p_fdr": 4.062e-05
+          "dm_p_fdr": 3.848e-05
         },
         {
           "method": "ConformalAutoTBATS",
@@ -969,7 +933,7 @@
           "cov50": 0.5303,
           "faults": 0,
           "med_wall_s": 0.1902,
-          "dm_p_fdr": 6.274e-05
+          "dm_p_fdr": 5.944e-05
         },
         {
           "method": "CSP_Ultra",
@@ -987,7 +951,7 @@
           "cov50": 0.5335,
           "faults": 1,
           "med_wall_s": 9.1058,
-          "dm_p_fdr": 9.011e-05
+          "dm_p_fdr": 8.537e-05
         },
         {
           "method": "CSP",
@@ -1005,7 +969,7 @@
           "cov50": 0.5711,
           "faults": 0,
           "med_wall_s": 0.3086,
-          "dm_p_fdr": 0.0006144
+          "dm_p_fdr": 0.0005821
         },
         {
           "method": "BCACI_clip",
@@ -1023,7 +987,7 @@
           "cov50": 0.4978,
           "faults": 0,
           "med_wall_s": 0.4456,
-          "dm_p_fdr": 2.396e-05
+          "dm_p_fdr": 2.27e-05
         },
         {
           "method": "RCI",
@@ -1041,7 +1005,7 @@
           "cov50": 0.488,
           "faults": 0,
           "med_wall_s": 0.2079,
-          "dm_p_fdr": 3.953e-06
+          "dm_p_fdr": 3.745e-06
         },
         {
           "method": "EnbPI_Ridge",
@@ -1059,7 +1023,7 @@
           "cov50": 0.4914,
           "faults": 0,
           "med_wall_s": 0.248,
-          "dm_p_fdr": 9.139e-06
+          "dm_p_fdr": 8.658e-06
         },
         {
           "method": "AgACI_EnbPI",
@@ -1077,7 +1041,7 @@
           "cov50": 0.4863,
           "faults": 0,
           "med_wall_s": 4.6511,
-          "dm_p_fdr": 0.0006144
+          "dm_p_fdr": 0.0005821
         },
         {
           "method": "DtACI",
@@ -1095,7 +1059,7 @@
           "cov50": 0.4939,
           "faults": 0,
           "med_wall_s": 0.9521,
-          "dm_p_fdr": 9.139e-06
+          "dm_p_fdr": 8.658e-06
         },
         {
           "method": "RollingOriginCP",
@@ -1113,7 +1077,7 @@
           "cov50": 0.4919,
           "faults": 0,
           "med_wall_s": 0.7528,
-          "dm_p_fdr": 4.062e-05
+          "dm_p_fdr": 3.848e-05
         },
         {
           "method": "Laplace_skaters",
@@ -1131,7 +1095,7 @@
           "cov50": 0.5567,
           "faults": 0,
           "med_wall_s": 8.5781,
-          "dm_p_fdr": 0.3082
+          "dm_p_fdr": 0.3092
         },
         {
           "method": "WeightedConformal",
@@ -1149,7 +1113,7 @@
           "cov50": 0.4986,
           "faults": 0,
           "med_wall_s": 0.0609,
-          "dm_p_fdr": 0.09781
+          "dm_p_fdr": 0.09846
         },
         {
           "method": "SplitConformal",
@@ -1168,24 +1132,6 @@
           "faults": 0,
           "med_wall_s": 0.0628,
           "dm_p_fdr": 1.0
-        },
-        {
-          "method": "CSP_Legacy",
-          "n_units": 128,
-          "rel_wis_7p": 1.1886,
-          "ci95_lo": 0.9916,
-          "ci95_hi": 1.3977,
-          "dm_t_vs_split": 3.19,
-          "dm_p_raw": 0.0017665209796165092,
-          "mcs_p": 0.0005,
-          "wins_vs_split": 35,
-          "losses_vs_split": 93,
-          "cov95": 0.9448,
-          "cov90": 0.9045,
-          "cov50": 0.538,
-          "faults": 0,
-          "med_wall_s": 0.0209,
-          "dm_p_fdr": 0.002098
         }
       ],
       "head_to_head": {
@@ -1281,7 +1227,7 @@
           "cov50": 0.53,
           "faults": 0,
           "med_wall_s": 0.2614,
-          "dm_p_fdr": 3.959e-17
+          "dm_p_fdr": 3.75e-17
         },
         {
           "method": "ConformalAutoARIMA",
@@ -1299,7 +1245,7 @@
           "cov50": 0.5258,
           "faults": 0,
           "med_wall_s": 0.2636,
-          "dm_p_fdr": 1.485e-16
+          "dm_p_fdr": 1.407e-16
         },
         {
           "method": "ConformalAutoETS",
@@ -1317,7 +1263,7 @@
           "cov50": 0.5155,
           "faults": 0,
           "med_wall_s": 0.1913,
-          "dm_p_fdr": 3.553e-15
+          "dm_p_fdr": 3.366e-15
         },
         {
           "method": "CSP_Ultra",
@@ -1335,7 +1281,7 @@
           "cov50": 0.5318,
           "faults": 1,
           "med_wall_s": 4.3392,
-          "dm_p_fdr": 6.116e-15
+          "dm_p_fdr": 5.794e-15
         },
         {
           "method": "ConformalAutoMFLES",
@@ -1353,7 +1299,7 @@
           "cov50": 0.5331,
           "faults": 0,
           "med_wall_s": 0.24,
-          "dm_p_fdr": 3.234e-14
+          "dm_p_fdr": 3.064e-14
         },
         {
           "method": "ConformalAutoTheta",
@@ -1371,7 +1317,7 @@
           "cov50": 0.5288,
           "faults": 0,
           "med_wall_s": 0.22,
-          "dm_p_fdr": 2.079e-13
+          "dm_p_fdr": 1.969e-13
         },
         {
           "method": "CSP_Plus",
@@ -1389,7 +1335,7 @@
           "cov50": 0.5569,
           "faults": 0,
           "med_wall_s": 0.8008,
-          "dm_p_fdr": 1.501e-13
+          "dm_p_fdr": 1.422e-13
         },
         {
           "method": "ConformalAutoTBATS",
@@ -1407,7 +1353,7 @@
           "cov50": 0.5299,
           "faults": 0,
           "med_wall_s": 0.2157,
-          "dm_p_fdr": 1.113e-10
+          "dm_p_fdr": 1.054e-10
         },
         {
           "method": "CSP",
@@ -1425,7 +1371,7 @@
           "cov50": 0.5641,
           "faults": 0,
           "med_wall_s": 0.3214,
-          "dm_p_fdr": 3.703e-09
+          "dm_p_fdr": 3.508e-09
         },
         {
           "method": "BCACI_clip",
@@ -1443,7 +1389,7 @@
           "cov50": 0.5103,
           "faults": 0,
           "med_wall_s": 0.4922,
-          "dm_p_fdr": 1.653e-10
+          "dm_p_fdr": 1.566e-10
         },
         {
           "method": "RCI",
@@ -1461,7 +1407,7 @@
           "cov50": 0.486,
           "faults": 0,
           "med_wall_s": 0.2308,
-          "dm_p_fdr": 1.2e-12
+          "dm_p_fdr": 1.136e-12
         },
         {
           "method": "EnbPI_Ridge",
@@ -1479,7 +1425,7 @@
           "cov50": 0.498,
           "faults": 0,
           "med_wall_s": 0.2934,
-          "dm_p_fdr": 2.206e-09
+          "dm_p_fdr": 2.09e-09
         },
         {
           "method": "AgACI_EnbPI",
@@ -1497,7 +1443,7 @@
           "cov50": 0.4915,
           "faults": 0,
           "med_wall_s": 5.2119,
-          "dm_p_fdr": 1.183e-07
+          "dm_p_fdr": 1.196e-07
         },
         {
           "method": "DtACI",
@@ -1515,7 +1461,7 @@
           "cov50": 0.4927,
           "faults": 0,
           "med_wall_s": 1.1025,
-          "dm_p_fdr": 3.234e-14
+          "dm_p_fdr": 3.064e-14
         },
         {
           "method": "RollingOriginCP",
@@ -1533,7 +1479,7 @@
           "cov50": 0.4848,
           "faults": 0,
           "med_wall_s": 0.8475,
-          "dm_p_fdr": 2.434e-12
+          "dm_p_fdr": 2.306e-12
         },
         {
           "method": "Laplace_skaters",
@@ -1551,7 +1497,7 @@
           "cov50": 0.5447,
           "faults": 0,
           "med_wall_s": 9.2282,
-          "dm_p_fdr": 0.0114
+          "dm_p_fdr": 0.01144
         },
         {
           "method": "WeightedConformal",
@@ -1569,7 +1515,7 @@
           "cov50": 0.5005,
           "faults": 0,
           "med_wall_s": 0.0742,
-          "dm_p_fdr": 0.0008586
+          "dm_p_fdr": 0.0008642
         },
         {
           "method": "SplitConformal",
@@ -1588,24 +1534,6 @@
           "faults": 0,
           "med_wall_s": 0.0766,
           "dm_p_fdr": 1.0
-        },
-        {
-          "method": "CSP_Legacy",
-          "n_units": 336,
-          "rel_wis_7p": 1.3631,
-          "ci95_lo": 1.2015,
-          "ci95_hi": 1.5484,
-          "dm_t_vs_split": 5.54,
-          "dm_p_raw": 6.178552608735172e-08,
-          "mcs_p": 0.0,
-          "wins_vs_split": 95,
-          "losses_vs_split": 241,
-          "cov95": 0.9374,
-          "cov90": 0.8916,
-          "cov50": 0.5186,
-          "faults": 0,
-          "med_wall_s": 0.0228,
-          "dm_p_fdr": 7.826e-08
         }
       ],
       "head_to_head": {
@@ -1709,7 +1637,7 @@
           "cov95": 0.9243,
           "faults": 0,
           "med_wall_s": 0.0829,
-          "dm_p_fdr": 0.001181
+          "dm_p_fdr": 0.001096
         },
         {
           "method": "ConformalAutoETS",
@@ -1732,7 +1660,7 @@
           "cov95": 0.9366,
           "faults": 0,
           "med_wall_s": 0.2666,
-          "dm_p_fdr": 0.01194
+          "dm_p_fdr": 0.01109
         },
         {
           "method": "ConformalAutoForecast",
@@ -1755,7 +1683,7 @@
           "cov95": 0.9202,
           "faults": 0,
           "med_wall_s": 0.1451,
-          "dm_p_fdr": 0.01194
+          "dm_p_fdr": 0.01109
         },
         {
           "method": "ConformalAutoARIMA",
@@ -1778,7 +1706,7 @@
           "cov95": 0.9062,
           "faults": 0,
           "med_wall_s": 0.0668,
-          "dm_p_fdr": 0.01194
+          "dm_p_fdr": 0.01109
         },
         {
           "method": "ConformalAutoTBATS",
@@ -1801,7 +1729,7 @@
           "cov95": 0.9039,
           "faults": 0,
           "med_wall_s": 0.0527,
-          "dm_p_fdr": 0.01194
+          "dm_p_fdr": 0.01109
         },
         {
           "method": "CSP_Ultra_v110",
@@ -1819,12 +1747,12 @@
           ],
           "dm_t_vs_lap": -2.47,
           "dm_p_raw": 0.01627567833708698,
-          "mcs_p": 0.295,
+          "mcs_p": 0.215,
           "win_crps_pct": 62.46,
           "cov95": 0.8979,
           "faults": 0,
           "med_wall_s": 0.2582,
-          "dm_p_fdr": 0.03409
+          "dm_p_fdr": 0.03166
         },
         {
           "method": "CSP_Plus_v110",
@@ -1842,12 +1770,12 @@
           ],
           "dm_t_vs_lap": -2.45,
           "dm_p_raw": 0.017045412547076148,
-          "mcs_p": 0.295,
+          "mcs_p": 0.215,
           "win_crps_pct": 62.01,
           "cov95": 0.8988,
           "faults": 0,
           "med_wall_s": 0.2777,
-          "dm_p_fdr": 0.03409
+          "dm_p_fdr": 0.03166
         },
         {
           "method": "ConformalAutoTheta",
@@ -1865,12 +1793,12 @@
           ],
           "dm_t_vs_lap": -2.33,
           "dm_p_raw": 0.022859641415664225,
-          "mcs_p": 0.295,
+          "mcs_p": 0.215,
           "win_crps_pct": 63.36,
           "cov95": 0.9105,
           "faults": 0,
           "med_wall_s": 0.0493,
-          "dm_p_fdr": 0.04
+          "dm_p_fdr": 0.03715
         },
         {
           "method": "CSP",
@@ -1888,12 +1816,12 @@
           ],
           "dm_t_vs_lap": -2.01,
           "dm_p_raw": 0.04858970504487272,
-          "mcs_p": 0.295,
+          "mcs_p": 0.215,
           "win_crps_pct": 56.46,
           "cov95": 0.8797,
           "faults": 0,
           "med_wall_s": 0.0248,
-          "dm_p_fdr": 0.07558
+          "dm_p_fdr": 0.07019
         },
         {
           "method": "ConformalAutoMFLES",
@@ -1911,35 +1839,12 @@
           ],
           "dm_t_vs_lap": -1.7,
           "dm_p_raw": 0.09382893015424218,
-          "mcs_p": 0.1125,
+          "mcs_p": 0.0835,
           "win_crps_pct": 54.05,
           "cov95": 0.8828,
           "faults": 0,
           "med_wall_s": 0.0493,
-          "dm_p_fdr": 0.1314
-        },
-        {
-          "method": "CSP_Legacy",
-          "n_ds": 65,
-          "n_win": 666,
-          "rel_crps": 0.8725,
-          "crps_ci95": [
-            0.7297,
-            1.0462
-          ],
-          "rel_msis": 0.9456,
-          "msis_ci95": [
-            0.7695,
-            1.1726
-          ],
-          "dm_t_vs_lap": -1.47,
-          "dm_p_raw": 0.14654801006478968,
-          "mcs_p": 0.295,
-          "win_crps_pct": 50.6,
-          "cov95": 0.8851,
-          "faults": 0,
-          "med_wall_s": 0.0007,
-          "dm_p_fdr": 0.1865
+          "dm_p_fdr": 0.122
         },
         {
           "method": "CSP_Plus",
@@ -1957,12 +1862,12 @@
           ],
           "dm_t_vs_lap": -1.13,
           "dm_p_raw": 0.26341509913189476,
-          "mcs_p": 0.295,
+          "mcs_p": 0.215,
           "win_crps_pct": 54.35,
           "cov95": 0.6697,
           "faults": 0,
           "med_wall_s": 0.1152,
-          "dm_p_fdr": 0.3073
+          "dm_p_fdr": 0.3113
         },
         {
           "method": "CSP_Ultra",
@@ -1980,12 +1885,12 @@
           ],
           "dm_t_vs_lap": -0.6,
           "dm_p_raw": 0.551569639641336,
-          "mcs_p": 0.083,
+          "mcs_p": 0.05,
           "win_crps_pct": 51.35,
           "cov95": 0.5977,
           "faults": 0,
           "med_wall_s": 0.1911,
-          "dm_p_fdr": 0.594
+          "dm_p_fdr": 0.5975
         },
         {
           "method": "Laplace_0.17.0",
@@ -2003,7 +1908,7 @@
           ],
           "dm_t_vs_lap": 0.0,
           "dm_p_raw": 1.0,
-          "mcs_p": 0.069,
+          "mcs_p": 0.05,
           "win_crps_pct": 0.0,
           "cov95": 0.9711,
           "faults": 0,
@@ -2038,7 +1943,7 @@
           "cov95": 0.8999,
           "faults": 0,
           "med_wall_s": 0.0953,
-          "dm_p_fdr": 2.649e-07
+          "dm_p_fdr": 2.459e-07
         },
         {
           "method": "ConformalAutoETS",
@@ -2061,7 +1966,7 @@
           "cov95": 0.9079,
           "faults": 0,
           "med_wall_s": 0.2437,
-          "dm_p_fdr": 7.062e-06
+          "dm_p_fdr": 6.557e-06
         },
         {
           "method": "ConformalAutoARIMA",
@@ -2084,7 +1989,7 @@
           "cov95": 0.8688,
           "faults": 0,
           "med_wall_s": 0.0299,
-          "dm_p_fdr": 1.154e-05
+          "dm_p_fdr": 1.071e-05
         },
         {
           "method": "CSP_Ultra",
@@ -2107,7 +2012,7 @@
           "cov95": 0.6001,
           "faults": 0,
           "med_wall_s": 0.2682,
-          "dm_p_fdr": 6.322e-05
+          "dm_p_fdr": 5.87e-05
         },
         {
           "method": "ConformalAutoForecast",
@@ -2130,7 +2035,7 @@
           "cov95": 0.8775,
           "faults": 0,
           "med_wall_s": 0.1331,
-          "dm_p_fdr": 1.792e-05
+          "dm_p_fdr": 1.664e-05
         },
         {
           "method": "CSP_Ultra_v110",
@@ -2153,7 +2058,7 @@
           "cov95": 0.867,
           "faults": 0,
           "med_wall_s": 0.3612,
-          "dm_p_fdr": 3.592e-06
+          "dm_p_fdr": 3.335e-06
         },
         {
           "method": "CSP_Plus",
@@ -2176,7 +2081,7 @@
           "cov95": 0.654,
           "faults": 0,
           "med_wall_s": 0.1785,
-          "dm_p_fdr": 0.0001312
+          "dm_p_fdr": 0.0001218
         },
         {
           "method": "CSP_Plus_v110",
@@ -2199,7 +2104,7 @@
           "cov95": 0.8672,
           "faults": 0,
           "med_wall_s": 0.2827,
-          "dm_p_fdr": 3.592e-06
+          "dm_p_fdr": 3.335e-06
         },
         {
           "method": "ConformalAutoTBATS",
@@ -2222,7 +2127,7 @@
           "cov95": 0.8449,
           "faults": 0,
           "med_wall_s": 0.0375,
-          "dm_p_fdr": 5.316e-05
+          "dm_p_fdr": 4.936e-05
         },
         {
           "method": "ConformalAutoTheta",
@@ -2245,7 +2150,7 @@
           "cov95": 0.8518,
           "faults": 0,
           "med_wall_s": 0.0266,
-          "dm_p_fdr": 0.0001725
+          "dm_p_fdr": 0.0001602
         },
         {
           "method": "CSP",
@@ -2268,7 +2173,7 @@
           "cov95": 0.8471,
           "faults": 0,
           "med_wall_s": 0.038,
-          "dm_p_fdr": 0.0004612
+          "dm_p_fdr": 0.0004283
         },
         {
           "method": "ConformalAutoMFLES",
@@ -2291,30 +2196,7 @@
           "cov95": 0.8252,
           "faults": 0,
           "med_wall_s": 0.0458,
-          "dm_p_fdr": 0.001775
-        },
-        {
-          "method": "CSP_Legacy",
-          "n_ds": 89,
-          "n_win": 1021,
-          "rel_crps": 0.763,
-          "crps_ci95": [
-            0.6402,
-            0.8922
-          ],
-          "rel_msis": 0.7675,
-          "msis_ci95": [
-            0.6436,
-            0.9006
-          ],
-          "dm_t_vs_lap": -3.17,
-          "dm_p_raw": 0.0021213406805222768,
-          "mcs_p": 0.1085,
-          "win_crps_pct": 53.97,
-          "cov95": 0.8584,
-          "faults": 0,
-          "med_wall_s": 0.0009,
-          "dm_p_fdr": 0.002285
+          "dm_p_fdr": 0.001648
         },
         {
           "method": "Laplace_0.17.0",
@@ -2367,7 +2249,7 @@
           "cov95": 0.9349,
           "faults": 0,
           "med_wall_s": 0.1086,
-          "dm_p_fdr": 4.574e-07
+          "dm_p_fdr": 4.248e-07
         },
         {
           "method": "ConformalAutoTBATS",
@@ -2385,12 +2267,12 @@
           ],
           "dm_t_vs_lap": -5.79,
           "dm_p_raw": 1.1139470025456453e-07,
-          "mcs_p": 0.3515,
+          "mcs_p": 0.2125,
           "win_crps_pct": 69.19,
           "cov95": 0.923,
           "faults": 0,
           "med_wall_s": 0.0365,
-          "dm_p_fdr": 7.798e-07
+          "dm_p_fdr": 7.241e-07
         },
         {
           "method": "ConformalAutoETS",
@@ -2408,12 +2290,12 @@
           ],
           "dm_t_vs_lap": -5.45,
           "dm_p_raw": 4.713739167482061e-07,
-          "mcs_p": 0.3515,
+          "mcs_p": 0.2125,
           "win_crps_pct": 63.28,
           "cov95": 0.9521,
           "faults": 0,
           "med_wall_s": 0.3058,
-          "dm_p_fdr": 1.65e-06
+          "dm_p_fdr": 1.532e-06
         },
         {
           "method": "ConformalAutoForecast",
@@ -2431,12 +2313,12 @@
           ],
           "dm_t_vs_lap": -5.59,
           "dm_p_raw": 2.560602214722055e-07,
-          "mcs_p": 0.3515,
+          "mcs_p": 0.2125,
           "win_crps_pct": 70.6,
           "cov95": 0.9368,
           "faults": 0,
           "med_wall_s": 0.1314,
-          "dm_p_fdr": 1.195e-06
+          "dm_p_fdr": 1.11e-06
         },
         {
           "method": "ConformalAutoARIMA",
@@ -2454,12 +2336,12 @@
           ],
           "dm_t_vs_lap": -4.63,
           "dm_p_raw": 1.250705301054579e-05,
-          "mcs_p": 0.3515,
+          "mcs_p": 0.2125,
           "win_crps_pct": 66.71,
           "cov95": 0.9212,
           "faults": 0,
           "med_wall_s": 0.024,
-          "dm_p_fdr": 2.189e-05
+          "dm_p_fdr": 2.032e-05
         },
         {
           "method": "CSP_Ultra_v110",
@@ -2477,12 +2359,12 @@
           ],
           "dm_t_vs_lap": -4.88,
           "dm_p_raw": 4.832658232340166e-06,
-          "mcs_p": 0.3515,
+          "mcs_p": 0.2125,
           "win_crps_pct": 65.41,
           "cov95": 0.9287,
           "faults": 0,
           "med_wall_s": 0.2674,
-          "dm_p_fdr": 1.128e-05
+          "dm_p_fdr": 1.047e-05
         },
         {
           "method": "CSP_Plus_v110",
@@ -2500,12 +2382,12 @@
           ],
           "dm_t_vs_lap": -4.82,
           "dm_p_raw": 6.0719994231017504e-06,
-          "mcs_p": 0.3515,
+          "mcs_p": 0.2125,
           "win_crps_pct": 63.52,
           "cov95": 0.9284,
           "faults": 0,
           "med_wall_s": 0.2139,
-          "dm_p_fdr": 1.214e-05
+          "dm_p_fdr": 1.128e-05
         },
         {
           "method": "ConformalAutoTheta",
@@ -2523,12 +2405,12 @@
           ],
           "dm_t_vs_lap": -5.01,
           "dm_p_raw": 2.806123955823479e-06,
-          "mcs_p": 0.3515,
+          "mcs_p": 0.2125,
           "win_crps_pct": 66.35,
           "cov95": 0.922,
           "faults": 0,
           "med_wall_s": 0.02,
-          "dm_p_fdr": 7.857e-06
+          "dm_p_fdr": 7.296e-06
         },
         {
           "method": "CSP_Ultra",
@@ -2546,12 +2428,12 @@
           ],
           "dm_t_vs_lap": -4.22,
           "dm_p_raw": 5.888234127388198e-05,
-          "mcs_p": 0.3515,
+          "mcs_p": 0.2125,
           "win_crps_pct": 53.84,
           "cov95": 0.6669,
           "faults": 0,
           "med_wall_s": 0.143,
-          "dm_p_fdr": 8.244e-05
+          "dm_p_fdr": 7.655e-05
         },
         {
           "method": "ConformalAutoMFLES",
@@ -2569,12 +2451,12 @@
           ],
           "dm_t_vs_lap": -4.48,
           "dm_p_raw": 2.268060303309971e-05,
-          "mcs_p": 0.3515,
+          "mcs_p": 0.181,
           "win_crps_pct": 59.74,
           "cov95": 0.913,
           "faults": 0,
           "med_wall_s": 0.043,
-          "dm_p_fdr": 3.528e-05
+          "dm_p_fdr": 3.276e-05
         },
         {
           "method": "CSP",
@@ -2592,12 +2474,12 @@
           ],
           "dm_t_vs_lap": -4.11,
           "dm_p_raw": 8.854512500051133e-05,
-          "mcs_p": 0.3515,
+          "mcs_p": 0.2125,
           "win_crps_pct": 57.14,
           "cov95": 0.9068,
           "faults": 0,
           "med_wall_s": 0.0265,
-          "dm_p_fdr": 0.0001127
+          "dm_p_fdr": 0.0001046
         },
         {
           "method": "CSP_Plus",
@@ -2615,35 +2497,12 @@
           ],
           "dm_t_vs_lap": -3.93,
           "dm_p_raw": 0.00016832660132487352,
-          "mcs_p": 0.3515,
+          "mcs_p": 0.181,
           "win_crps_pct": 50.3,
           "cov95": 0.7146,
           "faults": 0,
           "med_wall_s": 0.0919,
-          "dm_p_fdr": 0.0001964
-        },
-        {
-          "method": "CSP_Legacy",
-          "n_ds": 88,
-          "n_win": 847,
-          "rel_crps": 0.6881,
-          "crps_ci95": [
-            0.5586,
-            0.825
-          ],
-          "rel_msis": 0.6922,
-          "msis_ci95": [
-            0.569,
-            0.8268
-          ],
-          "dm_t_vs_lap": -3.71,
-          "dm_p_raw": 0.0003610810600687694,
-          "mcs_p": 0.3515,
-          "win_crps_pct": 52.66,
-          "cov95": 0.913,
-          "faults": 0,
-          "med_wall_s": 0.0012,
-          "dm_p_fdr": 0.0003889
+          "dm_p_fdr": 0.0001824
         },
         {
           "method": "Laplace_0.17.0",
@@ -2696,7 +2555,7 @@
           "cov95": 0.918,
           "faults": 0,
           "med_wall_s": 0.096,
-          "dm_p_fdr": 1.692e-17
+          "dm_p_fdr": 1.571e-17
         },
         {
           "method": "ConformalAutoETS",
@@ -2719,7 +2578,7 @@
           "cov95": 0.9302,
           "faults": 0,
           "med_wall_s": 0.2777,
-          "dm_p_fdr": 4.043e-13
+          "dm_p_fdr": 3.754e-13
         },
         {
           "method": "ConformalAutoARIMA",
@@ -2742,7 +2601,7 @@
           "cov95": 0.8961,
           "faults": 0,
           "med_wall_s": 0.0321,
-          "dm_p_fdr": 6.147e-12
+          "dm_p_fdr": 5.708e-12
         },
         {
           "method": "ConformalAutoForecast",
@@ -2765,7 +2624,7 @@
           "cov95": 0.9085,
           "faults": 0,
           "med_wall_s": 0.1333,
-          "dm_p_fdr": 5.757e-13
+          "dm_p_fdr": 5.346e-13
         },
         {
           "method": "ConformalAutoTBATS",
@@ -2788,7 +2647,7 @@
           "cov95": 0.8865,
           "faults": 0,
           "med_wall_s": 0.0402,
-          "dm_p_fdr": 1.068e-12
+          "dm_p_fdr": 9.915e-13
         },
         {
           "method": "CSP_Ultra_v110",
@@ -2811,7 +2670,7 @@
           "cov95": 0.8957,
           "faults": 0,
           "med_wall_s": 0.2898,
-          "dm_p_fdr": 2.726e-12
+          "dm_p_fdr": 2.532e-12
         },
         {
           "method": "CSP_Plus_v110",
@@ -2834,7 +2693,7 @@
           "cov95": 0.8959,
           "faults": 0,
           "med_wall_s": 0.2602,
-          "dm_p_fdr": 4.088e-12
+          "dm_p_fdr": 3.796e-12
         },
         {
           "method": "ConformalAutoTheta",
@@ -2857,7 +2716,7 @@
           "cov95": 0.8907,
           "faults": 0,
           "med_wall_s": 0.0305,
-          "dm_p_fdr": 2.425e-10
+          "dm_p_fdr": 2.252e-10
         },
         {
           "method": "CSP_Ultra",
@@ -2880,7 +2739,7 @@
           "cov95": 0.6218,
           "faults": 0,
           "med_wall_s": 0.2039,
-          "dm_p_fdr": 6.988e-08
+          "dm_p_fdr": 6.489e-08
         },
         {
           "method": "CSP_Plus",
@@ -2903,7 +2762,7 @@
           "cov95": 0.6784,
           "faults": 0,
           "med_wall_s": 0.1261,
-          "dm_p_fdr": 6.988e-08
+          "dm_p_fdr": 6.489e-08
         },
         {
           "method": "CSP",
@@ -2926,7 +2785,7 @@
           "cov95": 0.8756,
           "faults": 0,
           "med_wall_s": 0.0297,
-          "dm_p_fdr": 2.416e-08
+          "dm_p_fdr": 2.243e-08
         },
         {
           "method": "ConformalAutoMFLES",
@@ -2944,35 +2803,12 @@
           ],
           "dm_t_vs_lap": -5.64,
           "dm_p_raw": 4.826804109751609e-08,
-          "mcs_p": 0.0145,
+          "mcs_p": 0.01,
           "win_crps_pct": 55.96,
           "cov95": 0.8697,
           "faults": 0,
           "med_wall_s": 0.0466,
-          "dm_p_fdr": 6.758e-08
-        },
-        {
-          "method": "CSP_Legacy",
-          "n_ds": 242,
-          "n_win": 2534,
-          "rel_crps": 0.7618,
-          "crps_ci95": [
-            0.6828,
-            0.8444
-          ],
-          "rel_msis": 0.7819,
-          "msis_ci95": [
-            0.7001,
-            0.873
-          ],
-          "dm_t_vs_lap": -5.0,
-          "dm_p_raw": 1.1076452810766675e-06,
-          "mcs_p": 0.0145,
-          "win_crps_pct": 52.64,
-          "cov95": 0.8837,
-          "faults": 0,
-          "med_wall_s": 0.0009,
-          "dm_p_fdr": 1.193e-06
+          "dm_p_fdr": 6.275e-08
         },
         {
           "method": "Laplace_0.17.0",
@@ -3073,10 +2909,6 @@
       {
         "method": "Laplace_skaters",
         "rel_wis": 1.144
-      },
-      {
-        "method": "CSP_Legacy",
-        "rel_wis": 2.1974
       }
     ],
     "P2_Mobility_Traffic": [
@@ -3151,10 +2983,6 @@
       {
         "method": "SplitConformal",
         "rel_wis": 1.0
-      },
-      {
-        "method": "CSP_Legacy",
-        "rel_wis": 1.4928
       }
     ],
     "P3_Macro_Economics_Classic": [
@@ -3229,10 +3057,6 @@
       {
         "method": "Laplace_skaters",
         "rel_wis": 1.2099
-      },
-      {
-        "method": "CSP_Legacy",
-        "rel_wis": 1.3537
       }
     ],
     "P4_Retail_Supply_Health": [
@@ -3307,10 +3131,6 @@
       {
         "method": "SplitConformal",
         "rel_wis": 1.0
-      },
-      {
-        "method": "CSP_Legacy",
-        "rel_wis": 1.1871
       }
     ],
     "P5_Cloud_IoT_Web": [
@@ -3385,10 +3205,6 @@
       {
         "method": "SplitConformal",
         "rel_wis": 1.0
-      },
-      {
-        "method": "CSP_Legacy",
-        "rel_wis": 1.334
       }
     ],
     "P6_HighFreq_BOOM": [
@@ -3463,10 +3279,6 @@
       {
         "method": "SplitConformal",
         "rel_wis": 1.0
-      },
-      {
-        "method": "CSP_Legacy",
-        "rel_wis": 1.1413
       }
     ],
     "P7_MultiAsset_Finance": [
@@ -3541,10 +3353,6 @@
       {
         "method": "SplitConformal",
         "rel_wis": 1.0
-      },
-      {
-        "method": "CSP_Legacy",
-        "rel_wis": 1.0898
       }
     ]
   }
