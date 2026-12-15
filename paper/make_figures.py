@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 4 publication-grade 300-DPI figures for UCFB v1.1 Preprint PDF."""
+"""Generate 4 publication-grade 300-DPI figures for UCFB v1.2 Preprint PDF."""
 
 from __future__ import annotations
 
@@ -41,7 +41,9 @@ PILLAR_SHORT = ["P1\nEnergy", "P2\nMobility", "P3\nMacro", "P4\nRetail/Hlth", "P
 
 def main():
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    stats_path = RESULTS_DIR / "ucfb_v1_1_cfv031_stats.json"
+    stats_path = RESULTS_DIR / "ucfb_v1_2_cepc6_stats.json"
+    if not stats_path.exists():
+        stats_path = RESULTS_DIR / "ucfb_v1_1_cfv031_stats.json"
     if not stats_path.exists():
         stats_path = RESULTS_DIR / "ucfb_v1_formal_stats.json"
     stats = json.loads(stats_path.read_text(encoding="utf-8"))
@@ -85,7 +87,8 @@ def main():
     ax.set_yticks(y_pos)
     ax.set_yticklabels([r["method"] for r in ta_all], fontsize=8.3)
     ax.set_xlabel("Equal-Weight 7-Pillar Geometric Mean Relative WIS (Lower Is Better)")
-    ax.set_title("Track A (H = 1, n = 336 Units, 18 Methods): Relative WIS with 95% Stratified Bootstrap CIs")
+    n_ta = len(ta_all)
+    ax.set_title(f"Track A (H = 1, n = 336 Units, {n_ta} Methods): Relative WIS with 95% Stratified Bootstrap CIs")
     ax.set_xlim(0.50, 1.16)
     ax.grid(axis="x", alpha=0.25)
     fig.savefig(FIG_DIR / "fig1_track_a_forest.pdf")
@@ -125,10 +128,11 @@ def main():
         "ConformalAutoForecast": (0.86, -0.014, "right"),
         "ConformalAutoARIMA":    (1.16, -0.008, "left"),
         "ConformalAutoETS":      (0.84,  0.006, "right"),
-        "ConformalAutoMFLES":    (1.18,  0.012, "left"),
+        "ConformalAutoMFLES":    (1.18, -0.002, "left"),
         "ConformalAutoTBATS":    (0.84,  0.016, "right"),
+        "CEP_C6_dfece1f":        (0.84, -0.008, "right"),
         "CSP_Ultra":             (0.86, -0.012, "right"),
-        "CSP_Plus":              (1.15, -0.008, "left"),
+        "CSP_Plus":              (1.25,  0.014, "left"),
         "CSP":                   (1.15,  0.006, "left"),
         "BCACI_clip":            (1.15, -0.004, "left"),
         "RCI":                   (0.84,  0.004, "right"),
@@ -149,7 +153,7 @@ def main():
             ax1.text(x * xm, y + dy, short, fontsize=7.4, ha=ha, va="center",
                      fontweight="bold" if in_mcs else "normal", color="#0f172a")
     ax1.set_xscale("log")
-    ax1.set_xlim(0.045, 14.0)
+    ax1.set_xlim(0.045, 240.0)
     ax1.set_ylim(0.58, 1.05)
     ax1.set_xlabel("Median Wall Time per Unit (s, log scale)")
     ax1.set_ylabel("7-Pillar rel WIS (H = 1)")
@@ -161,7 +165,8 @@ def main():
     ax2.axvline(0.95, color="#059669", linestyle="--", linewidth=1.2)
     ax2.axvspan(0.90, 0.96, color="#10b981", alpha=0.09)
     b_labels = {
-        "CEP_C4_d92c2fa":        (-0.012, -0.012, "right"),
+        "CEP_C6_dfece1f":        (-0.012, -0.018, "right"),
+        "CEP_C4_d92c2fa":        (-0.012,  0.008, "right"),
         "ConformalAutoETS":      ( 0.010,  0.004, "left"),
         "ConformalAutoARIMA":    (-0.012, -0.010, "right"),
         "ConformalAutoForecast": ( 0.012,  0.014, "left"),
@@ -196,7 +201,8 @@ def main():
     ax2.set_ylim(0.54, 1.05)
     ax2.set_xlabel("Empirical 95% Coverage (Target = 0.95)")
     ax2.set_ylabel("rel CRPS vs Laplace 0.17.0 (H > 1)")
-    ax2.set_title("(b) Track B (242 ds, 13 Methods): Accuracy vs Calibration")
+    n_tb = len(tb_all)
+    ax2.set_title(f"(b) Track B (242 ds, {n_tb} Methods): Accuracy vs Calibration")
     ax2.grid(True, alpha=0.25)
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig3_dual_horizon_pareto.pdf")
@@ -215,6 +221,7 @@ def main():
     lbl4 = {
         "ConformalAutoForecast": ( 0.012, -0.022, "left"),
         "ConformalAutoETS":      (-0.012, -0.008, "right"),
+        "CEP_C6_dfece1f":        ( 0.014,  0.012, "left"),
         "CSP_Ultra":             ( 0.000,  0.024, "center"),
         "CSP_Plus":              ( 0.014, -0.008, "left"),
         "CSP":                   ( 0.012,  0.006, "left"),
@@ -224,7 +231,7 @@ def main():
     }
     for m, xv, yv in zip(common, xs, ys):
         is_cf = m.startswith("ConformalAuto")
-        col = "#0284c7" if is_cf else ("#0f766e" if m in ("CSP_Ultra", "CSP_Plus") else ("#2563eb" if m == "CSP" else "#475569"))
+        col = "#0284c7" if is_cf else ("#0f766e" if m in ("CSP_Ultra", "CSP_Plus", "CEP_C6_dfece1f") else ("#2563eb" if m == "CSP" else "#475569"))
         ax.scatter(xv, yv, s=48, color=col, edgecolor="white", lw=0.7, zorder=4)
         if m in lbl4:
             dx, dy, ha = lbl4[m]
@@ -234,12 +241,12 @@ def main():
     ax.set_ylim(0.55, 1.06)
     ax.set_xlabel("Dev-Confirm 7-Pillar rel WIS (n = 127)")
     ax.set_ylabel("Sealed-Lockbox 7-Pillar rel WIS (n = 128)")
-    ax.set_title(f"Zero-Leak Generalization Across SHA-256 Splits (18 Methods, r = {corr:.3f})")
+    ax.set_title(f"Zero-Leak Generalization Across SHA-256 Splits ({len(common)} Methods, r = {corr:.3f})")
     ax.grid(True, alpha=0.25)
     fig.savefig(FIG_DIR / "fig4_lockbox_vs_dev.pdf")
     fig.savefig(FIG_DIR / "fig4_lockbox_vs_dev.png", dpi=220)
     plt.close(fig)
-    print(f"GENERATED 4 UCFB v1.1 FIGURES SUCCESSFULLY (18 Track A, 13 Track B, r={corr:.3f})")
+    print(f"GENERATED 4 UCFB v1.2 FIGURES SUCCESSFULLY ({n_ta} Track A, {n_tb} Track B, r={corr:.3f})")
 
 
 if __name__ == "__main__":
