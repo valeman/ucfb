@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 4 publication-grade 300-DPI figures for UCFB v1.2 Preprint PDF."""
+"""Generate 4 publication-grade 300-DPI figures for UCFB v1.3 Preprint PDF."""
 
 from __future__ import annotations
 
@@ -41,7 +41,9 @@ PILLAR_SHORT = ["P1\nEnergy", "P2\nMobility", "P3\nMacro", "P4\nRetail/Hlth", "P
 
 def main():
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    stats_path = RESULTS_DIR / "ucfb_v1_2_cepc6_stats.json"
+    stats_path = RESULTS_DIR / "ucfb_v1_3_cepc9_stats.json"
+    if not stats_path.exists():
+        stats_path = RESULTS_DIR / "ucfb_v1_2_cepc6_stats.json"
     if not stats_path.exists():
         stats_path = RESULTS_DIR / "ucfb_v1_1_cfv031_stats.json"
     if not stats_path.exists():
@@ -130,7 +132,8 @@ def main():
         "ConformalAutoETS":      (0.84,  0.006, "right"),
         "ConformalAutoMFLES":    (1.18, -0.002, "left"),
         "ConformalAutoTBATS":    (0.84,  0.016, "right"),
-        "CEP_C6_dfece1f":        (0.84, -0.008, "right"),
+        "CEP_C9_bc789e4":        (0.84, -0.008, "right"),
+        "CEP_C6_dfece1f":        (0.84,  0.008, "right"),
         "CSP_Ultra":             (0.86, -0.012, "right"),
         "CSP_Plus":              (1.25,  0.014, "left"),
         "CSP":                   (1.15,  0.006, "left"),
@@ -153,8 +156,8 @@ def main():
             ax1.text(x * xm, y + dy, short, fontsize=7.4, ha=ha, va="center",
                      fontweight="bold" if in_mcs else "normal", color="#0f172a")
     ax1.set_xscale("log")
-    ax1.set_xlim(0.045, 240.0)
-    ax1.set_ylim(0.58, 1.05)
+    ax1.set_xlim(0.045, 320.0)
+    ax1.set_ylim(0.56, 1.05)
     ax1.set_xlabel("Median Wall Time per Unit (s, log scale)")
     ax1.set_ylabel("7-Pillar rel WIS (H = 1)")
     ax1.set_title("(a) Track A Speed vs Accuracy Pareto Frontier")
@@ -165,6 +168,7 @@ def main():
     ax2.axvline(0.95, color="#059669", linestyle="--", linewidth=1.2)
     ax2.axvspan(0.90, 0.96, color="#10b981", alpha=0.09)
     b_labels = {
+        "CEP_C9_bc789e4":        ( 0.012, -0.018, "left"),
         "CEP_C6_dfece1f":        (-0.012, -0.018, "right"),
         "CEP_C4_d92c2fa":        (-0.012,  0.008, "right"),
         "ConformalAutoETS":      ( 0.010,  0.004, "left"),
@@ -221,6 +225,7 @@ def main():
     lbl4 = {
         "ConformalAutoForecast": ( 0.012, -0.022, "left"),
         "ConformalAutoETS":      (-0.012, -0.008, "right"),
+        "CEP_C9_bc789e4":        (-0.012,  0.014, "right"),
         "CEP_C6_dfece1f":        ( 0.014,  0.012, "left"),
         "CSP_Ultra":             ( 0.000,  0.024, "center"),
         "CSP_Plus":              ( 0.014, -0.008, "left"),
@@ -231,7 +236,7 @@ def main():
     }
     for m, xv, yv in zip(common, xs, ys):
         is_cf = m.startswith("ConformalAuto")
-        col = "#0284c7" if is_cf else ("#0f766e" if m in ("CSP_Ultra", "CSP_Plus", "CEP_C6_dfece1f") else ("#2563eb" if m == "CSP" else "#475569"))
+        col = "#0284c7" if is_cf else ("#0f766e" if m in ("CSP_Ultra", "CSP_Plus", "CEP_C6_dfece1f", "CEP_C9_bc789e4") else ("#2563eb" if m == "CSP" else "#475569"))
         ax.scatter(xv, yv, s=48, color=col, edgecolor="white", lw=0.7, zorder=4)
         if m in lbl4:
             dx, dy, ha = lbl4[m]
@@ -246,7 +251,7 @@ def main():
     fig.savefig(FIG_DIR / "fig4_lockbox_vs_dev.pdf")
     fig.savefig(FIG_DIR / "fig4_lockbox_vs_dev.png", dpi=220)
     plt.close(fig)
-    print(f"GENERATED 4 UCFB v1.2 FIGURES SUCCESSFULLY ({n_ta} Track A, {n_tb} Track B, r={corr:.3f})")
+    print(f"GENERATED 4 UCFB v1.3 FIGURES SUCCESSFULLY ({n_ta} Track A, {n_tb} Track B, r={corr:.3f})")
 
 
 if __name__ == "__main__":
