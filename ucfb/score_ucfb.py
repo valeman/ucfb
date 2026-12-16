@@ -40,8 +40,9 @@ def score_track_a(split: str = "all") -> pd.DataFrame | None:
     base = base[base["base_wis"] > 1e-12]
     df = df.merge(base[["unit_id", "base_wis"]], on="unit_id", how="inner")
 
-    # Strict failure penalty: any non-ok or non-finite output gets clipped ratio 100.0
+    # Strict failure penalty: any non-ok, non-finite, or negative output gets clipped ratio 100.0
     ok = (df["status"] == "ok") & np.isfinite(df["wis"]) & (df["wis"] >= 0.0)
+    df["ok"] = ok
     df["rel_wis"] = np.where(ok, np.clip(df["wis"] / df["base_wis"], 0.01, 100.0), 100.0)
     df["log_rel"] = np.log(df["rel_wis"])
 
@@ -64,10 +65,10 @@ def score_track_a(split: str = "all") -> pd.DataFrame | None:
                 "rel_WIS_7pillar": pil_gm,
                 "skill_H1": 1.0 - pil_gm,
                 "rel_WIS_unit_eq": unit_gm,
-                "cov95": float(g.loc[g["status"] == "ok", "cov95"].mean()),
-                "cov90": float(g.loc[g["status"] == "ok", "cov90"].mean()),
-                "cov50": float(g.loc[g["status"] == "ok", "cov50"].mean()),
-                "faults": int((g["status"] != "ok").sum()),
+                "cov95": float(g.loc[g["ok"], "cov95"].mean()),
+                "cov90": float(g.loc[g["ok"], "cov90"].mean()),
+                "cov50": float(g.loc[g["ok"], "cov50"].mean()),
+                "faults": int((~g["ok"]).sum()),
                 "med_wall_s": float(g["wall_s"].median()),
             }
         )
@@ -96,7 +97,16 @@ def score_track_b(split: str = "all") -> pd.DataFrame | None:
     lap = lap[(lap["lap_crps"] > 1e-12) & (lap["lap_msis"] > 1e-12)]
     df = df.merge(lap, on=["unit_id", "series_id", "window_idx", "occ"], how="inner")
 
-    ok = (df["status"] == "ok") & np.isfinite(df["crps"]) & np.isfinite(df["msis95"])
+    # Strict failure penalty: non-ok, non-finite, or negative CRPS/MSIS gets 100.0x cap & fault
+    # (Lean 4 breeze proof: fixed_track_b_ok — prevents negative scores from clipping to 0.01x best score)
+    ok = (
+        (df["status"] == "ok")
+        & np.isfinite(df["crps"])
+        & np.isfinite(df["msis95"])
+        & (df["crps"] >= 0.0)
+        & (df["msis95"] >= 0.0)
+    )
+    df["ok"] = ok
     df["rel_crps"] = np.where(ok, np.clip(df["crps"] / df["lap_crps"], 0.01, 100.0), 100.0)
     df["rel_msis"] = np.where(ok, np.clip(df["msis95"] / df["lap_msis"], 0.01, 100.0), 100.0)
     df["win_crps"] = (ok & (df["crps"] < df["lap_crps"])).astype(float)
@@ -118,8 +128,8 @@ def score_track_b(split: str = "all") -> pd.DataFrame | None:
                 "skill_Hgt1": 1.0 - gm_c,
                 "rel_MSIS_vs_Lap": gm_m,
                 "win_CRPS_%": 100.0 * float(g["win_crps"].mean()),
-                "cov95": float(g.loc[g["status"] == "ok", "cov95"].mean()),
-                "faults": int((g["status"] != "ok").sum()),
+                "cov95": float(g.loc[g["ok"], "cov95"].mean()),
+                "faults": int((~g["ok"]).sum()),
                 "med_wall_s": float(g["wall_s"].median()),
             }
         )
