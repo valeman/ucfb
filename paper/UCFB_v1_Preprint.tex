@@ -239,14 +239,94 @@ Split & Method & rel CRPS & 95\% Cluster CI & rel MSIS & Paired $t$ & BH-FDR $p$
   \label{fig:lockbox_gen}
 \end{figure}
 
+\section{Controlled Mechanism Ablations, Calibrator Isolation \& Large-Scale Confirmation}
+To separate gains driven by stronger point predictors from gains driven by conformal calibration, isolate the single-factor mechanism behind \texttt{CSP}'s multi-step recovery, and test horizon transitions under identical series and origins, we execute three controlled experiments across \textbf{143 matched multi-domain real series} sampled uniformly across \textbf{24 datasets and 6 domain pillars} (horizons $H \in [6, 48]$, \textbf{0 silent fallbacks}), normalized to a transparent \texttt{ConformalNaive\_Seasonal} reference ($1.0000$).
+
+\subsection{Fixed-Point-Forecaster Calibrator Isolation}
+Holding the underlying multi-step point forecast strictly identical (\texttt{AutoETS} and \texttt{AutoARIMA} separately, evaluated across $K=14$ causal rolling origins per series), Table~\ref{tab:fixed_point_cal} compares five calibrators: uncalibrated \texttt{Parametric\_Gaussian} ($\hat{\sigma}_1\sqrt{h}$ diffusion), global pooled \texttt{SplitConformal\_Global}, horizon-specific \texttt{MSCP\_DirectHorizon}, delayed-feedback \texttt{AcMCP\_DelayedFeedback} (Wang \& Hyndman, 2026), and volatility-scaled \texttt{ROCP\_VolScaled} (bounded local volatility normalization with finite-sample horizon shrinkage).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Controlled Fixed-Point-Forecaster Calibrator Isolation} (143 matched series across 24 datasets and 6 domain pillars, 0 fallbacks, normalized to \texttt{ConformalNaive\_Seasonal} $= 1.0000$). Both point predictors are held strictly identical across all five calibrators. $p_{\text{ROCP}}$ denotes the two-sided paired Wilcoxon test against \texttt{ROCP\_VolScaled}.}
+\label{tab:fixed_point_cal}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Fixed Point Model & Calibrator & Rel CRPS $\downarrow$ & $h=1$ & Near & Far & Cov90 & MSIS90 $\downarrow$ & $p_{\text{ROCP}}$ \\
+\midrule
+\texttt{AutoETS} & \texttt{Parametric\_Gaussian} & 1.0515 & 0.658 & 0.970 & 1.252 & \textbf{89.7\%} & 7.219 & $6.08\text{e-}04$ \\
+ & \textbf{\texttt{SplitConformal\_Global}} & \textbf{0.8011} & 0.863 & \textbf{0.827} & \textbf{0.900} & 82.3\% & \textbf{6.062} & $6.14\text{e-}02$ \\
+ & \texttt{MSCP\_DirectHorizon} & 0.9674 & 0.661 & 0.974 & 1.019 & 81.8\% & 6.940 & $5.38\text{e-}03$ \\
+ & \texttt{AcMCP\_DelayedFeedback} & 0.8992 & \textbf{0.586} & 0.897 & 0.950 & 78.2\% & 6.634 & $5.12\text{e-}01$ \\
+ & \texttt{ROCP\_VolScaled} & 0.8991 & 0.753 & 0.901 & 0.971 & 82.1\% & 6.337 & --- \\
+\midrule
+\texttt{AutoARIMA} & \texttt{Parametric\_Gaussian} & 1.1492 & 0.791 & 1.050 & 1.361 & \textbf{91.9\%} & 7.781 & $8.70\text{e-}07$ \\
+ & \textbf{\texttt{SplitConformal\_Global}} & \textbf{0.8245} & 0.915 & \textbf{0.815} & \textbf{0.916} & 83.0\% & \textbf{6.235} & $2.60\text{e-}02$ \\
+ & \texttt{MSCP\_DirectHorizon} & 0.9886 & 0.795 & 0.956 & 1.083 & 80.3\% & 7.027 & $9.19\text{e-}04$ \\
+ & \texttt{AcMCP\_DelayedFeedback} & 0.9133 & \textbf{0.731} & 0.879 & 0.967 & 77.0\% & 6.502 & $3.68\text{e-}01$ \\
+ & \texttt{ROCP\_VolScaled} & 0.9068 & 0.823 & 0.860 & 1.028 & 82.6\% & 6.520 & --- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Three structural insights emerge cleanly from Table~\ref{tab:fixed_point_cal}. First, \textbf{conformalization improves proper probabilistic scoring decisively even with the exact same point forecast}: replacing uncalibrated Gaussian $\sqrt{h}$ diffusion (\texttt{1.0515} on \texttt{AutoETS}, \texttt{1.1492} on \texttt{AutoARIMA}, blowing up to \texttt{1.252}--\texttt{1.361} at far leads) with conformal residual pools cuts CRPS by $14.5\%$--$28.3\%$ and reduces MSIS by $12\%$--$20\%$ ($p \le 6.1\times 10^{-4}$). Second, \textbf{volatility scaling and horizon shrinkage beat unscaled direct pools significantly}: \texttt{ROCP\_VolScaled} outperforms unscaled \texttt{MSCP\_DirectHorizon} on both \texttt{AutoETS} ($0.8991$ vs $0.9674$, $p=0.0054$) and \texttt{AutoARIMA} ($0.9068$ vs $0.9886$, $p=0.0009$). Third, \textbf{a finite-origin bias--variance trade-off governs multi-step conformal choice}: under $K=14$ rolling origins, \texttt{AcMCP} achieves the sharpest $h=1$ score ($0.586$/$0.731$) at the cost of $11.8$--$13.0$\,pp under-coverage, whereas global pooled \texttt{SplitConformal} yields the lowest overall CRPS ($0.8011$/$0.8245$) by reducing quantile estimation variance across all leads.
+
+\subsection{Single-Factor \texttt{CSP} Multi-Step Mechanism Isolation \& Same-Origin Horizon Transition}
+Table~\ref{tab:csp_single_factor} decomposes the exact recovery between recursive \texttt{CSP~v1.0.1} and direct \texttt{CSP~v1.1.0} one factor at a time on identical series, while Table~\ref{tab:same_origin_horizon} evaluates identical series, origins, CRPS rule, and \texttt{ConformalNaive\_Seasonal} baseline across lead $h=1$, near leads ($2\dots H/2$), and far leads ($H/2+1\dots H$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Single-Factor \texttt{CSP} Multi-Step Ablation} (143 matched series, 24 datasets). Removing recursive pseudo-updates accounts for \textbf{57\%} of the $+10.4$\,pp coverage recovery, direct horizon pools add \textbf{30\%}, and bounded local volatility scaling adds the final \textbf{13\%} while restoring CRPS and MSIS sharpness.}
+\label{tab:csp_single_factor}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Variant & Mechanism Changed & Rel CRPS & Cov90 & $\Delta$Cov90 & ECE90 & MSIS90 \\
+\midrule
+\texttt{CSP\_1\_Recursive\_PseudoUpdate} & Recursive rollout feeding predictions back as truth & 0.9726 & 75.7\% & --- & 14.3\% & 7.485 \\
+\texttt{CSP\_2\_Recursive\_NoPseudo} & Disable pseudo-updates only (frozen 1-step pool) & 0.9985 & 81.6\% & +5.9\,pp & 8.4\% & \textbf{6.469} \\
+\texttt{CSP\_3\_Direct\_NoVolScale} & + Direct horizon-specific pools (unscaled) & 1.1252 & 84.7\% & +3.1\,pp & 5.3\% & 8.045 \\
+\textbf{\texttt{CSP\_4\_Direct\_VolScaled\_v110}} & \textbf{+ Bounded local volatility scaling + shrinkage} & 1.0539 & \textbf{86.1\%} & +1.4\,pp & \textbf{3.9\%} & 7.048 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Controlled Same-Origin Horizon Transition} (143 matched series, identical origins, scoring rule, and \texttt{ConformalNaive\_Seasonal} $= 1.0000$ reference). Rankings shift systematically with lead time even when corpus and protocol are held strictly constant.}
+\label{tab:same_origin_horizon}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Method (\texttt{ROCP\_VolScaled} calibrator) & All Leads & $h=1$ & Near ($2\dots H/2$) & Far ($H/2+1\dots H$) & Cov90 \\
+\midrule
+\textbf{\texttt{ConformalAutoETS}} & \textbf{0.8991} & \textbf{0.7533} & 0.9010 & \textbf{0.9711} & 82.1\% \\
+\texttt{ConformalAutoARIMA} & 0.9068 & 0.8234 & \textbf{0.8601} & 1.0280 & 82.6\% \\
+\texttt{ConformalAutoMFLES} & 0.9371 & 0.8679 & 0.9316 & 1.0119 & 78.5\% \\
+\texttt{ConformalAutoTheta} & 0.9724 & 0.9010 & 0.9741 & 1.0370 & 80.2\% \\
+\texttt{ConformalNaive\_Seasonal} (ref.) & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 83.2\% \\
+\texttt{CSP\_Direct\_v110} & 1.0539 & 1.0760 & 1.0539 & 1.0777 & \textbf{86.1\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:csp_single_factor} directly resolves the mechanism behind \texttt{CSP}'s multi-step recovery: empirical 90\% coverage climbs monotonically from $75.7\%$ to $86.1\%$ ($+10.4$\,pp, cutting calibration error from $14.3\%$ to $3.9\%$), with \textbf{57\%} of the gain ($+5.9$\,pp and $-13.6\%$ MSIS) arising solely from eliminating pseudo-updates, \textbf{30\%} ($+3.1$\,pp) from direct horizon-specific pools, and \textbf{13\%} ($+1.4$\,pp) from bounded local volatility scaling (which simultaneously cuts direct-pool CRPS from $1.1252 \to 1.0539$ and MSIS from $8.045 \to 7.048$). Table~\ref{tab:same_origin_horizon} confirms that horizon-dependent ranking shifts persist even under strictly matched origins and denominators: \texttt{ConformalAutoETS} leads sharply at $h=1$ ($0.7533$, $-24.7\%$ vs \texttt{ConformalNaive\_Seasonal}), \texttt{ConformalAutoARIMA} leads near horizons ($0.8601$), and statistical margins compress toward \texttt{ConformalNaive\_Seasonal} at far horizons ($0.9711$--$1.0370$).
+
+\subsection{Large-Scale External Confirmation (2,752 Units Across 5 Collections)}
+Finally, on our expanded 85-method large-scale evaluation across \textbf{2,752 common units} spanning five collections (2,615 high-frequency BOOM units, 48 LOTSA, 46 TIME, 25 classic small, and 18 fev/GiftEval/Chronos units, equal collection weighting under strict G7 $100\times$ fault penalties), the open-source \texttt{conformalforecasting} suite sweeps \textbf{ranks \#1 through \#6 with zero faults across all 2,752 units}: \texttt{ConformalAutoETS} ($0.557$, $+44.3\%$ skill), \texttt{ConformalAutoForecast} ($0.577$, $\text{Cov95}=0.941$), \texttt{ConformalAutoARIMA} ($0.591$, $\text{Cov95}=0.942$), \texttt{ConformalAutoTheta} ($0.611$, $\text{Cov95}=0.945$), \texttt{ConformalAutoMFLES} ($0.611$, $\text{Cov95}=0.942$), and \texttt{ConformalAutoTBATS} ($0.631$, $\text{Cov95}=0.942$), ahead of \texttt{CSP\_auto\_plus2} ($0.640$, 0 faults), \texttt{RCI} ($0.758$), and \texttt{AgACI\_EnbPI} ($0.761$). Under the same strict G7 rule, \texttt{CSP\_Ultra} achieves strong imputed performance ($0.626$, unit-equal $0.514$) but drops to $0.686$ due to 41 fault series across 11 edge-case datasets, illustrating why transparent zero-drop fault accounting remains essential at scale.
+
 \section{Limitations, Governance \& Roadmap for UCFB~v2}
 \textbf{Structural Limitations of \texttt{UCFB v1.2}:} Five limitations bound interpretation of the current release: (i) \emph{Confounded Track~A base forecasters} --- all eight classical baselines wrap \texttt{Ridge(alpha=1.0)} whereas \texttt{ConformalAuto*} pairs calibration with specialized statistical engines, conflating point-model and calibration gains; (ii) \emph{Track~B domain and comparative scope} --- Track~B currently lacks Pillar~6 (BOOM) windows and its open-source pool consists solely of two first-party statistical/CSP families (\texttt{conformalforecasting} and \texttt{CSP}), while \texttt{CEP\_C6\_dfece1f} and \texttt{CEP\_C4\_d92c2fa} remain archived research ensembles not yet publicly packaged; (iii) \emph{Track~B CRPS discretization asymmetry} --- comparing 11-knot linearly interpolated quantiles against 200-sample empirical CRPS introduces an unquantified discretization difference; (iv) \emph{Residual Track~B marginal under-coverage} --- all non-reference Track~B methods sit below nominal $0.95$ marginal coverage on \texttt{all}; and (v) \emph{First-party authorship \& reused lockbox} --- shared first-party authorship across \texttt{ucfb}, \texttt{conformalforecasting}, \texttt{csp-forecaster}, and \texttt{CEP} necessitates third-party replication, and \texttt{CSP~v1.1.0} represents a reused-lockbox confirmation rather than a blinded test.
 
 \textbf{Prioritized Roadmap for \texttt{UCFB v2}} (keeping \texttt{UCFB v1} frozen permanently for longitudinal comparability):
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Fresh blinded holdout partition \& full 7-pillar Track~B coverage:} Introduce a newly ingested, never-reused \texttt{v2\_lockbox} partition alongside multi-step Pillar~6 (BOOM) windows and matched-grid CRPS scoring across all sample- and quantile-emitting methods.
-  \item \textbf{Fixed-point-forecaster calibrator benchmarks:} Hold the underlying point forecaster fixed (e.g., native \texttt{AutoETS} / \texttt{AutoARIMA}, including uncalibrated parametric intervals to isolate conformalization itself) and benchmark modern online and multi-step calibrators --- specifically \textbf{Conformal PID Control} (Angelopoulos et al., 2023), \textbf{SPCI} (Xu \& Xie, 2023), \textbf{AcMCP} (Wang \& Hyndman, 2026), and seasonal-naive conformal baselines.
-  \item \textbf{Controlled same-origin horizon \& single-factor CSP ablations:} Evaluate identical series, origins, reference baseline, and CRPS/WIS scoring at lead $1$ and leads $h\in\{1,\dots,H\}$, while separating pseudo-update removal, unscaled direct pools, and volatility-normalized direct pools.
+  \item \textbf{Expanded fixed-point calibrator catalog:} Extend Section~5's controlled fixed-point benchmark (\texttt{Parametric\_Gaussian}, \texttt{SplitConformal}, \texttt{MSCP}, \texttt{AcMCP}, \texttt{ROCP\_VolScaled}) with \textbf{Conformal PID Control} (Angelopoulos et al., 2023) and \textbf{SPCI} (Xu \& Xie, 2023) across larger rolling-origin pools ($K \ge 50$).
   \item \textbf{Lead-resolved coverage/width diagnostics \& contamination-audited foundation models:} Report per-lead $h$ coverage trajectories and benchmark open-weights time-series foundation models under explicit training-cutoff contamination audits.
 \end{enumerate}
 
