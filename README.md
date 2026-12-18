@@ -1,5 +1,7 @@
 # Unified Conformal Forecasting Benchmark (UCFB v1.2)
 
+> **Official Conformal Prediction Hub:** **[ConformalPrediction.com](https://conformalprediction.com/)** — Books, Blazing-Fast `pyconformal` & `conformalforecasting`, Guides, 24-Question FAQ & Audited Literature Directory (`/awesome/`).
+
 [![Live Leaderboard](https://img.shields.io/badge/Live%20Leaderboard-conformalbenchmark.org-10b981?style=flat-square)](https://conformalbenchmark.org)
 [![Preprint PDF](https://img.shields.io/badge/Preprint-UCFB%20v1.2%20PDF-3b82f6?style=flat-square)](paper/UCFB_v1_Preprint.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate?style=flat-square)](LICENSE)
